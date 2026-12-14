@@ -1,0 +1,53 @@
+# id	name	kind (tome: give to an NPC to unlock spells; soul: trade with Ludleth; gem: infusion)
+0x40000847	Braille Divine Tome of Carim	tome
+0x40000848	Braille Divine Tome of Lothric	tome
+0x4000084F	Great Swamp Pyromancy Tome	tome
+0x40000850	Carthus Pyromancy Tome	tome
+0x40000851	Izalith Pyromancy Tome	tome
+0x40000852	Quelana Pyromancy Tome	tome
+0x40000853	Grave Warden Pyromancy Tome	tome
+0x40000854	Sage's Scroll	tome
+0x40000855	Logan's Scroll	tome
+0x40000856	Crystal Scroll	tome
+0x4000085C	Golden Scroll	tome
+0x40000860	Deep Braille Divine Tome	tome
+0x40000861	Londor Braille Divine Tome	tome
+0x400002C8	Soul of Champion Gundyr	soul
+0x400002CA	Soul of the Dancer	soul
+0x400002CB	Soul of a Crystal Sage	soul
+0x400002CD	Soul of the Blood of the Wolf	soul
+0x400002CE	Soul of Consumed Oceiros	soul
+0x400002CF	Soul of Boreal Valley Vordt	soul
+0x400002D0	Soul of the Old Demon King	soul
+0x400002D1	Soul of Dragonslayer Armour	soul
+0x400002D2	Soul of the Nameless King	soul
+0x400002D4	Soul of Pontiff Sulyvahn	soul
+0x400002D5	Soul of Aldrich	soul
+0x400002D6	Soul of High Lord Wolnir	soul
+0x400002D7	Soul of the Rotted Greatwood	soul
+0x400002D8	Soul of Rosaria	soul
+0x400002D9	Soul of the Deacons of the Deep	soul
+0x400002DB	Soul of the Twin Princes	soul
+0x400002DC	Soul of Yhorm the Giant	soul
+0x400002DD	Soul of the Lords	soul
+0x400002E3	Soul of a Demon	soul
+0x400002E7	Soul of a Stray Demon	soul
+0x400002E8	Soul of Sister Friede	soul
+0x400002E9	Soul of Slave Knight Gael	soul
+0x400002EA	Soul of the Demon Prince	soul
+0x400002EB	Soul of Darkeater Midir	soul
+0x4000044C	Heavy Gem	gem
+0x40000456	Sharp Gem	gem
+0x40000460	Refined Gem	gem
+0x4000046A	Crystal Gem	gem
+0x40000474	Simple Gem	gem
+0x4000047E	Fire Gem	gem
+0x40000488	Chaos Gem	gem
+0x40000492	Lightning Gem	gem
+0x4000049C	Deep Gem	gem
+0x400004A6	Dark Gem	gem
+0x400004B0	Poison Gem	gem
+0x400004BA	Blood Gem	gem
+0x400004C4	Raw Gem	gem
+0x400004CE	Blessed Gem	gem
+0x400004D8	Hollow Gem	gem

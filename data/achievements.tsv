@@ -1,0 +1,271 @@
+# achievement	key	name	tag	hint
+sorceries	0x4013D620	Soul Arrow	base	Sold by Yoel of Londor/Yuria of Londor / Orbeck Of Vinheim for 1000 souls
+sorceries	0x4013DA08	Great Soul Arrow	base	Sold by Orbeck Of Vinheim for 3000 souls
+sorceries	0x4013DDF0	Heavy Soul Arrow	base	Sold by Yoel of Londor/Yuria of Londor / Orbeck Of Vinheim for 2000 souls
+sorceries	0x4013E1D8	Great Heavy Soul Arrow	base	Sold by Orbeck Of Vinheim for 4000 souls
+sorceries	0x40124F80	Farron Dart	base	Sold by Orbeck Of Vinheim for 500 souls
+sorceries	0x40127690	Great Farron Dart	base	Sold by Orbeck Of Vinheim for 2000 souls. Requires Sage's Scroll
+sorceries	0x4014EF60	Farron Hail	base	Sold by Orbeck Of Vinheim for 5000 souls. Requires Sage's Scroll
+sorceries	0x4013E5C0	Homing Soulmass	base	Sold by Orbeck Of Vinheim for 6000 souls. Requires Logan's Scroll
+sorceries	0x4013E9A8	Homing Crystal Soulmass	base	Sold by Orbeck Of Vinheim for 18,000 souls. Requires Crystal Scroll
+sorceries	0x4014F348	Crystal Hail	base	Obtained by Soul of a Crystal Sage Transposition
+sorceries	0x4013ED90	Soul Spear	base	Sold by Orbeck Of Vinheim for 5000 souls. Requires Logan's Scroll
+sorceries	0x4013F178	Crystal Soul Spear	base	Sold by Orbeck Of Vinheim for 15,000 souls. Requires Crystal Scroll
+sorceries	0x4014E790	White Dragon Breath	base	Obtained by Soul of Consumed Oceiros Transposition
+sorceries	0x4018B820	Soul Stream	base	Found in the Grand Archive behind an illusory wall near the Boreal Outrider Knight
+sorceries	0x4014F730	Soul Greatsword	base	Sold by Yoel of Londor/Yuria of Londor / Orbeck Of Vinheim for 5000 souls
+sorceries	0x4014FB18	Farron Flashsword	base	Sold by Orbeck Of Vinheim for 3000 souls
+sorceries	0x4013FD30	Magic Weapon	base	Sold by Yoel of Londor/Yuria of Londor for 4500 and Orbeck Of Vinheim for 3000 souls
+sorceries	0x40140118	Great Magic Weapon	base	From the Farron Keep Perimeter bonfire, turn around 180 and head towards the shortcut gate to Road of Sacrifices. The spell will be on a corpse at the gate
+sorceries	0x40140500	Crystal Magic Weapon	base	Sold by Orbeck Of Vinheim for 10,000 souls. Requires Crystal Scroll
+sorceries	0x40144B50	Magic Shield	base	Sold by Yoel of Londor/Yuria of Londor for 4500 and Orbeck Of Vinheim for 3000 souls
+sorceries	0x40144F38	Great Magic Shield	base	Found in Irithyll Dungeon
+sorceries	0x4014A910	Spook	base	Sold by Orbeck Of Vinheim for 2000 souls
+sorceries	0x4014B0E0	Aural Decoy	base	Sold by Orbeck Of Vinheim for 2000 souls
+sorceries	0x401A8CE0	Pestilent Mist	base	Sold by Orbeck Of Vinheim for 1000 souls. Requires any scroll
+sorceries	0x40149970	Cast Light	base	Sold by Orbeck Of Vinheim for 1000 souls. Requires Golden Scroll
+sorceries	0x4014A528	Repair	base	Sold by Orbeck Of Vinheim for 2000 souls. Requires Golden Scroll
+sorceries	0x40147260	Hidden Weapon	base	Sold by Orbeck Of Vinheim for 1500 souls. Requires Golden Scroll
+sorceries	0x40147648	Hidden Body	base	Sold by Orbeck Of Vinheim for 3000 souls. Requires Golden Scroll
+sorceries	0x4014ACF8	Chameleon	base	Found in the Church of Yorshka bonfire in Irithyll of the Boreal Valley during Anri's questline. The spell will drop from an assassin disguised as a statue. Found in Darkmoon Tomb on the pilgrim's corpse
+sorceries	0x40193138	Twisted Wall of Light	base	Sold by Orbeck Of Vinheim for 6000 souls. Requires Golden Scroll
+sorceries	0x4013F560	Deep Soul	base	Obtained by Soul of Deacons of the Deep Transposition
+sorceries	0x4013F948	Great Deep Soul	base	Aldrich Faithful Rank 1 reward
+sorceries	0x401875B8	Affinity	base	Sold by Karla for 15,000 souls
+sorceries	0x40189CC8	Dark Edge	base	Sold by Karla for 8000 souls
+pyromancies	0x40249F00	Fireball	base	Sold by Cornyx of the Great Swamp for 1000 souls
+pyromancies	0x4024A6D0	Fire Orb	base	Sold by Cornyx of the Great Swamp for 3000 souls. Requires Great Swamp Pyromancy Tome
+pyromancies	0x4027FA60	Bursting Fireball	base	Sold by Cornyx of the Great Swamp for 5000 souls. Requires Great Swamp Pyromancy Tome
+pyromancies	0x40256250	Great Chaos Fire Orb	base	Sold by Cornyx of the Great Swamp for 10,000 souls. Requires Izalith Pyromancy Tome
+pyromancies	0x402579C0	Chaos Bed Vestiges	base	Acquired from Soul of the Old Demon King Transposition
+pyromancies	0x4024B288	Fire Surge	base	Sold by Cornyx of the Great Swamp for 1000 souls
+pyromancies	0x40256A20	Fire Whip	base	Sold by Karla for 10,000 souls. Requires Quelana Pyromancy Tome
+pyromancies	0x4024AAB8	Firestorm	base	Sold by Karla for 15,000 souls. Requires Quelana Pyromancy Tome
+pyromancies	0x40256638	Chaos Storm	base	Sold by Cornyx of the Great Swamp for 12,000 souls. Requires Izalith Pyromancy Tome
+pyromancies	0x4024C9F8	Great Combustion	base	Sold by Cornyx of the Great Swamp for 3,000 souls
+pyromancies	0x40284880	Sacred Flame	base	Found within the lava area of Smouldering Lake where you fight Knight Slayer Tsorig
+pyromancies	0x402575D8	Profaned Flame	base	Found at the foot of the Giant in Irithyll Dungeon
+pyromancies	0x4024ED20	Poison Mist	base	Sold by Cornyx of the Great Swamp for 2,000 souls. Requires Great Swamp Pyromancy Tome
+pyromancies	0x4024F108	Toxic Mist	base	Found on corpse in lava area of the Catacombs of Carthus
+pyromancies	0x4024F4F0	Acid Surge	base	Sold by Cornyx of the Great Swamp for 6,000 souls. Requires Carthus Pyromancy Tome
+pyromancies	0x40251818	Flash Sweat	base	Sold by Cornyx of the Great Swamp for 1,000 souls
+pyromancies	0x402717D0	Profuse Sweat	base	Sold by Cornyx of the Great Swamp for 2,000 souls. Requires Great Swamp Pyromancy Tome
+pyromancies	0x40251430	Iron Flesh	base	Found in the Farron Keep swamp
+pyromancies	0x40253B40	Power Within	base	Found on a corpse behind a hidden wall in Grand Archives
+pyromancies	0x40286F90	Carthus Beacon	base	Sold by Cornyx of the Great Swamp for 8,000 souls. Requires Carthus Pyromancy Tome
+pyromancies	0x402527B8	Carthus Flame Arc	base	Sold by Cornyx of the Great Swamp for 10,000 souls. Requires Carthus Pyromancy Tome
+pyromancies	0x4025B070	Warmth	base	Mound Makers Rank 2 reward
+pyromancies	0x40252BA0	Rapport	base	Sold by Karla for 7000 souls. Requires Quelana Pyromancy Tome
+pyromancies	0x40282170	Boulder Heave	base	Acquired from Soul of a Stray Demon Transposition
+pyromancies	0x40256E08	Black Flame	base	Sold by Karla for 10,000 souls. Requires Grave Warden Pyromancy Tome
+pyromancies	0x4027D350	Black Fire Orb	base	Sold by Karla for 10,000 souls. Requires Grave Warden Pyromancy Tome
+pyromancies	0x4024BA58	Black Serpent	base	Acquired from Soul of High Lord Wolnir Transposition
+miracles	0x403540D0	Heal Aid	base	Purchased from Shrine Handmaid for 500 souls
+miracles	0x403567E0	Heal	base	Purchased from Irina of Carim for 1000 souls
+miracles	0x40356BC8	Med Heal	base	Purchased from Irina of Carim for 3500 souls. Requires Braille Divine Tome of Carim
+miracles	0x40356FB0	Great Heal	base	Found on corpse in the Irithyll of the Boreal Valley
+miracles	0x40357398	Soothing Sunlight	base	Acquired by Soul of the Dancer Transposition
+miracles	0x40357780	Replenishment	base	Purchased from Irina of Carim for 1000 souls
+miracles	0x40358338	Bountiful Light	base	Purchased from Irina of Carim for 5000 souls. Requires Braille Divine Tome of Lothric
+miracles	0x40357B68	Bountiful Sunlight	base	Acquired by Soul of Rosaria Transposition
+miracles	0x40358720	Caressing Tears	base	Purchased from Irina of Carim for 1500 souls
+miracles	0x4035B600	Tears of Denial	base	Purchased from Irina of Carim for 10,000 souls. Requires Braille Divine Tome of Carim
+miracles	0x4035B9E8	Homeward	base	Purchased from Irina of Carim for 3000 souls
+miracles	0x40360420	Seek Guidance	base	Looted from a corpse in Cathedral of the Deep. Just past the first giant and down the stairs to the left. It's a sort of dark ish room above the Cathedral Knight with the mace
+miracles	0x40365DF8	Sacred Oath	base	Warriors of Sunlight Rank 1 reward
+miracles	0x4035DD10	Force	base	Purchased from Irina of Carim for 1000 souls. Requires Braille Divine Tome of Carim
+miracles	0x4035E4E0	Emit Force	base	Acquired by Siegward of Catarina during third encounter. Below Irithyll of the Boreal Valley in a kitchen just after a sewer area
+miracles	0x4035E0F8	Wrath of the Gods	base	Acquired by dropping from the ledge near the spellcaster on the roof in Profaned Capital
+miracles	0x40362B30	Lightning Spear	base	Use the elevator near the Old Wolf of Farron and take the stairs up. Turn to the right and run to the closed gate. On the right side of the gate drop down and follow the path, one of the items there is Lightning Spear
+miracles	0x40362F18	Great Lightning Spear	base	Warriors of Sunlight Rank 2 reward
+miracles	0x40363300	Sunlight Spear	base	Acquired by Soul of the Lords Transposition
+miracles	0x40389C30	Lightning Stake	base	Dropped by the Carthus Sandworm before the Old Demon King boss fight
+miracles	0x403636E8	Lightning Storm	base	Acquired by Soul of the Nameless King Transposition
+miracles	0x4038C340	Divine Pillars of Light	base	Found at the top of Lothric Castle
+miracles	0x40395F80	Blessed Weapon	base	Purchased from Irina of Carim for 8,000 souls. Requires Braille Divine Tome of Lothric
+miracles	0x4036C770	Lightning Blade	base	Located in Irithyll Dungeon
+miracles	0x4036CB58	Darkmoon Blade	base	Blade of the Darkmoon covenant Rank 2 reward
+miracles	0x40365240	Magic Barrier	base	Purchased from Irina of Carim for 5000 souls. Requires Braille Divine Tome of Lothric
+miracles	0x40365628	Great Magic Barrier	base	Archdragon Peak found off a ledge where you find Havel and a dead dragon
+miracles	0x40378AC0	Dark Blade	base	Purchased from Irina of Carim for 10,000 souls. Requires Londor Braille Divine Tome
+miracles	0x4036A448	Vow of Silence	base	Purchased from Irina of Carim for 15,000 souls. Requires Londor Braille Divine Tome
+miracles	0x40387520	Dead Again	base	Purchased from Irina of Carim for 5000 souls. Requires Londor Braille Divine Tome
+miracles	0x4039ADA0	Atonement	base	Farron Keep Perimeter bonfire. Turn around 180 degrees and follow the path until you reach a hole in the wall on your right. Drop down on the ledge below. The spell will be on a corpse
+miracles	0x40398690	Deep Protection	base	Purchased from Irina of Carim for 4000 souls. Requires Deep Braille Divine Tome
+miracles	0x40363AD0	Gnaw	base	Purchased from Irina of Carim for 2000 souls. Requires Deep Braille Divine Tome
+miracles	0x40363EB8	Dorhys' Gnawing	base	Guaranteed kill reward for the screaming Evangelist in Irithyll of the Boreal Valley, found behind an illusionary fence
+miracles	0x4038EA50	Lifehunt Scythe	base	Acquired from Soul of Aldrich Transposition
+miracles	0x403642A0	Way of White Corona	dlc	Found on a corpse in the Corvian settlement church (Ashes of Ariandel DLC)
+pyromancies	0x40257DA8	Floating Chaos	dlc	Acquired after defeating Livid Pyromancer Dunnel on a tower behind an illusory wall (Ashes of Ariandel DLC)
+sorceries	0x401408E8	Frozen Weapon	dlc	In the red pit near the Drop Bridge Cave bonfire (Ashes of Ariandel DLC)
+sorceries	0x401A90C8	Snap Freeze	dlc	Guarded by a mad tree near the Depths of the Painting bonfire (Ashes of Ariandel DLC)
+miracles	0x40358B08	Lightning Arrow	dlc	After fighting the dragon after the Shared Grave bonfire, it's just inside the building next to the stairs with crystal lizard, behind 3 illusory walls (The Ringed City DLC)
+miracles	0x40364688	Projected Heal	dlc	A hidden area just shortly after you meet Lapp for the first time before Earthen Peak Ruins bonfire (The Ringed City DLC)
+pyromancies	0x40258190	Flame Fan	dlc	Acquired after defeating Desert Pyromancer Zoey (The Ringed City DLC)
+pyromancies	0x402896A0	Seething Chaos	dlc	Obtained by Soul of the Demon Prince Transposition (The Ringed City DLC)
+sorceries	0x401879A0	Great Soul Dregs	dlc	After you see the first Cursed Angel, proceed forward through the arched doorway ahead. Looking towards the 2 knights at the end of the room take the arched doorway to the right. Turn right and head up to the back of the area and through another arched doorway. Proceed up the stairs and into through the doorway into a dead end room. Attack the wall on the left to reveal an illusionary wall. Proceed up the stairs until you come to the final room. The sorcery is at the back of the room next to the Murkman (The Ringed City DLC)
+sorceries	0x4014FF00	Old Moonlight	dlc	Obtained by Soul of Darkeater Midir Transposition (The Ringed City DLC)
+rings	0x20004E20	Life Ring	ng	Starting gift or sold by the Shrine Handmaid in Firelink Shrine for 1500 souls
+rings	0x20004FBA	Sun Princess Ring	ng	Found in Gwynevere's Chamber above the Aldrich, Devourer of Gods bonfire
+rings	0x200050DC	Estus Ring	ng	Behind the locked door on the left side of Firelink Shrine accessible by going through the locked door on the right side of the area (which requires the 20k souls key from the Shrine Handmaid to unlock) and dropping down via coffins sticking out of the wall
+rings	0x200050E6	Ashen Estus Ring	ng	Proceed from the Untended Graves bonfire and take left path. The ring is on a corpse behind some crow enemies
+rings	0x20004E2A	Chloranthy Ring	ng	Under breakable crates/barrels in the bottom of the tower that you go through to exit the Siegward/Fire Demon area in Undead Settlement
+rings	0x20004E34	Havel's Ring	ng	Trade with Ludleth of Courland for the Soul of a Stray Demon
+rings	0x20004E3E	Ring of Favor	ng	Defeat the guard dogs near Archdeacon McDonnell
+rings	0x20005046	Prisoner's Chain	ng	Trade with Ludleth of Courland for the Soul of Champion Gundyr
+rings	0x20004E48	Ring of Steel Protection	ng	In the Ancient Wyvern area, take the right path to the end and go around a railing
+rings	0x20004E66	Magic Stoneplate Ring	ng	Dropped by one of the knights outside Oceiros' boss door
+rings	0x20004E52	Flame Stoneplate Ring	ng	On a corpse hanging from a tree in the Undead Settlement by the Mound Makers cage guy. It may drop all the way down to in front of the building with the lift that leads to the giant
+rings	0x20004E5C	Thunder Stoneplate Ring	ng	Proceed from the Dragon-Kin Mausoleum bonfire until you reach an outside area with some scaffolding. Climb a ladder in this area to reach the platform where the ring is located
+rings	0x20004E70	Dark Stoneplate Ring	ng	In the lower area to the left of the open area with giants just past the Pontiff Sulyvahn bonfire
+rings	0x20004E7A	Speckled Stoneplate Ring	ng	Behind a breakable wall in the Smoldering Lake area of the Catacombs of Carthus (must be broken by ballista fire)
+rings	0x20004E84	Bloodbite Ring	ng	Obtained by killing the large rat in the area across the bridge from the Dilapidated Bridge bonfire in the Undead Settlement
+rings	0x20004E8E	Poisonbite Ring	ng	From the cleansing Chapel bonfire, head outside and turn right from where the four enemies are praying, Drop down and follow the path around until you reach an area with a large crystal enemy among some blue crystals. There will be an entrance to a grey stone area nearby where the ring is inside on a corpse
+rings	0x20004E98	Cursebite Ring	ng	From the Profaned Capital bonfire, work your way to the area with the toxic swamp. The ring is on a corpse in the cave that you can drop into via the building above
+rings	0x20004EA2	Fleshbite Ring	ng	In the Grand Archives, cross the bridge and proceed past the shortcut ladder by four Mage enemies and some bookshelves. The ring is on a corpse one level up next in an area with a bunch of books and cursed hands
+rings	0x20004FEC	Knight's Ring	ng	In Lothric Castle in a room before the Sunlight Altar
+rings	0x20004FF6	Hunter's Ring	ng	Climb high onto the roof of the Grand Archives where three flying knights engage you. The ring is on a corpse at the top of the central tower in this area
+rings	0x20004EB6	Scholar Ring	ng	You can pull a lever next to the bridge in the center of the Grand Archives to lower an adjacent bookshelf revealing a corpse with the ring
+rings	0x20004EC0	Priestess Ring	ng	Sold by the Handmaid in Dark Firelink
+rings	0x20004FA6	Covetous Gold Serpent Ring	ng	In the locked cell with Siegward in Irithyll Dungeons. The key to the cell is in the right side chest at the end of a hallway leading away from the area with the giant
+rings	0x20004FB0	Covetous Silver Serpent Ring	ng	Behind an illusory wall above the main Firelink bonfire, requires key from Handmaid for 20k souls
+rings	0x20004F56	Saint's Ring	ng	Sold by Irina of Carim in Firelink
+rings	0x20004F60	Deep Ring	ng	Dropped by an enemy in a tower accessible by a lift near the Cleansing Chapel bonfire
+rings	0x20004F6A	Darkmoon Ring	ng	Reward for reaching rank 1 in the Blade of the Darkmoon covenant. The Silver Knights in Anor Londo can drop the covenant item (very rare), and you need 10 to reach rank 1
+rings	0x20004F06	Young Dragon Ring	ng	Given by Orbeck of Vinheim after returning a scroll and buying 3 sorceries
+rings	0x20004F07	Bellowing Dragoncrest Ring	ng	From the Irithyll Dungeon bonfire, proceed into the large room and follow the hallway to the right to a locked door. Open this door with the key from a cell upstairs on the other side of the large room and drop to a platform where this ring is on a corpse
+rings	0x20004F10	Great Swamp Ring	ng	Dropped by a large crab in the Crucifixion Woods
+rings	0x20004F11	Witch's Ring	ng	On an alter at the end of the hallway just before the Abandoned Tomb bonfire in the Catacombs of Carthus
+rings	0x20004F1A	Morne's Ring	ng	Backtrack from the Halfway Keep bonfire in Crucifixion Woods to a bridge. You can drop to a ledge below and the ring is on a corpse nearby
+rings	0x20004F1B	Ring of the Sun's First Born	ng	Backtrack from the Pontiff Sulhvahn bonfire and fall off the ledge to a platform below
+rings	0x20004F2E	Lingering Dragoncrest Ring	ng	Obtained upon killing one of the giant crabs in Farron Keep
+rings	0x20004F38	Sage Ring	ng	From the Crucifixion Woods bonfire, drop into the water and follow the wall until you see an opening. The ring is on a corpse in this area
+rings	0x20004F4C	Dusk Crown Ring	ng	On a corpse in a cell in the lowest level of Irithyll Dungeon
+rings	0x20004EE8	Leo Ring	ng	In a chest on the second level of the large room just beyond the kitchen area in Irithyll of the Boreal Valley somehwat close to the Distant Manor bonfire
+rings	0x20004EDE	Wolf Ring	ng	Obtained by reaching rank 2 in Watchdogs of Farron covenant
+rings	0x20004F92	Hawk Ring	ng	Dropped by the giant atop the tower in the Undead Settlement
+rings	0x20004F9C	Hornet Ring	ng	On a path to the right of Dark Firelink shrine
+rings	0x20005000	Knight Slayer's Ring	ng	Obtained by killing the phantom invader Knight Slayer Tsorig near the bridge in the Catacombs of Carthus
+rings	0x2000506E	Ring of the Evil Eye	ng	Given by Anri of Astora either in the Catacombs of Carthus (if you tell of Horace's location) or at the Church of Yorshka bonfire. You must have first talked to Anri at the Halfway Fortress bonfire, then at Firelink, then in two places in the Catacombs of Carthus
+rings	0x20005082	Farron Ring	ng	Acquired by talking to Hawkwood after defeating the Abyss Watchers
+rings	0x2000515E	Dragonscale Ring	ng	Take the shortcut lift down to the toxic swamp before Oceiros' room but jump off early to access the path where the ring is on a corpse
+rings	0x200050F0	Horsehoof Ring	ng	Sold by Patches in Firelink
+rings	0x20004EAC	Wood Grain Ring	ng	Sold by the Handmaid in Firelink (requires Easterner's Ashes from the area just past the Pontiff Sulyvahn bonfire)
+rings	0x2000503C	Flynn's Ring	ng	On the highest roof in the area where you fight the Fire Demon with Siegward in the Undead Settlement
+rings	0x2000500A	Magic Clutch Ring	ng	Behind an illusory wall near the Church of Yorshka bonfire (sort of under the Pontiff Sulyvahn fog door)
+rings	0x20005014	Lightning Clutch Ring	ng	In an alcove to the left of the Ancient Wyvern area
+rings	0x2000501E	Fire Clutch Ring	ng	In the Undead Settlement near the Cliff Underside bonfire. It's on a wooden structure dangling off a cliff
+rings	0x20005028	Dark Clutch Ring	ng	In a Mimic chest at the end of a sewer hallway that connects to the large lower level of Irithyll Dungeon
+rings	0x20004ECA	Red Tearstone Ring	ng	Backtrack from the Dragonslayer Armour boss room and go into the building on the left (with a lift). You can access a ledge via a hole in the wall where the ring is on a corpse
+rings	0x20004ED4	Blue Tearstone Ring	ng	Given by Greirat in High Wall
+rings	0x200050B4	Lloyd's Sword Ring	ng	On a corpse on the ledge that you run around to get past the giant in the Cathedral of the Deep
+rings	0x200050BE	Lloyd's Shield Ring	ng	Sold by the Handmaid in Firelink after the Paladin's Ashes are returned
+rings	0x20004FE2	Carthus Milkring	ng	In an area with many breakable pots just before the Catacombs of Carthus bonfire
+rings	0x200050FA	Carthus Bloodring	ng	Head left from the Catacombs of Carthus bonfire, then take two rights and follow a path that leads to some wheel skeleton guys. The ring is on a corpse at the end of this path
+rings	0x2000510E	Pontiff's Right Eye	ng	Obtained by killing the Sulyvahn's Beast on the bridge upon entering Itithyll of the Boreal Valley
+rings	0x20005136	Pontiff's Left Eye	ng	Trade with Ludleth of Courland for the Soul of Boreal Valley Vordt
+rings	0x2000508C	Aldrich's Ruby	ng	Dropped by the Deep Accursed behind the main gate in Anor Londo
+rings	0x20005096	Aldrich's Sapphire	ng	Dropped by the Deep Accursed in Cathedral of the Deep
+rings	0x20004FC4	Silvercat Ring	ng	Given by Sirris in Firelink after using her summon sign on the Boreal Valley bridge and defeating the enemy
+rings	0x20004F42	Slumbering Dragoncrest Ring	ng	Given by Orbeck of Vinheim after buying Aural Decoy, Farron Flashsword, Pestilent Mist, and Spook
+rings	0x20005064	Obscuring Ring	ng	Reward for reaching rank 1 in Rosaria's Fingers
+rings	0x20005050	Untrue Dark Ring	ng	Sold by Yuria of Londor for 5000 souls
+rings	0x20004FD8	Untrue White Ring	ng	Sold by Yuria of Londor for 5000 souls
+rings	0x20005104	Reversal Ring	ng	In the Darkmoon Tomb right before entering Anor Londo
+rings	0x20004FCE	Skull Ring	ng	Appears on Ludleth's corpse in Firelink after killing the four lords of cinder, placing their remains on their thrones, and interacting with the bonfire
+rings	0x20005078	Calamity Ring	ng	Use the Path of the Dragon gesture by the altar right next to the Dragon-Kin Mausoleum bonfire in Archdragon Peak
+rings	0x20004EF2	Ring of Sacrifice	ng	Found on an ledge/awning above a courtyard in High Wall of Lothric. Found in the watery area between the Church of Yorshka and Distant Manor Bonfires. Sold by Yuria in Firelink
+rings	0x20004E21	Life Ring+1	ng+	On a ledge where you meet Siegward in the Undead Settlement that is accessed by jumping off the lift before it reaches the top
+rings	0x20004E22	Life Ring+2	ng+	From the Dragon Barracks bonfire, cross the bridge and enter the room on the right. Climb a ladder and then exit through the door on the left. Once outside, head around to the right and look for the ring on a ledge below
+rings	0x20004E2B	Chloranthy Ring+1	ng+	From the Pontiff Sulyvahn bonfire, leave through the initial entrance and drop off a ledge straight ahead to land on a structure below. The ring in on ground level behind this structure
+rings	0x20004E35	Havel's Ring+1	ng+	From the Great Belfry bonfire in Archdragon Peak, head outside and follow the path towards the altar. It's on the left side in a corner just through the second stone arch
+rings	0x20004E3F	Ring of Favor+1	ng+	In a walkway above the Pontiff Sulyvahn bonfire
+rings	0x20004E49	Ring of Steel Protection+1	ng+	At Dark Firelink Shrine behind the tower on the far right
+rings	0x20004E67	Magic Stoneplate Ring+1	ng+	Head to the right from the Farron Keep bonfire to an area with curse frogs. It's on a corpse in this area
+rings	0x20004E53	Flame Stoneplate Ring+1	ng+	Near the Profaned Capital bonfire, in an alcove on the roof of the front of building with the three big rhino/hand guys in the toxic water area
+rings	0x20004E5D	Thunder Stoneplate Ring+1	ng+	In an area with many breakable pots just before the Catacombs of Carthus bonfire
+rings	0x20004E71	Dark Stoneplate Ring+1	ng+	Backtrack from the Dragonslayer Armour bonfire and drop through a break in the railing on the right side of the area to access a room. The ring is on a ledge outside of this room
+rings	0x20004E7B	Speckled Stoneplate Ring+1	ng+	From where you start each playthrough, proceed straight ahead and then to the right to an area with a crystal enemy. The ring is in this area
+rings	0x20004E85	Bloodbite Ring+1	ng+	Near the giant ballista above Smoldering Lake deep in the Catacombs of Carthus
+rings	0x20004E8F	Poisonbite Ring+1	ng+	Behind a well in the cemetery area of the Undead Settlement (where arrows rain down on you)
+rings	0x20004EA3	Fleshbite Ring+1	ng+	On a roof not far from the Tower on the Wall bonfire. Head out onto a large roof with one of the transforming monsters and go to the ladder where you will see the ring on the next roof over
+rings	0x20004FA7	Covetous Gold Serpent Ring+1	ng+	From the Church of Yorshka bonfire in Irithyll of the Boreal Valley, proceed beyond the graveyard to the dark room with all the ghosts inside. Just outside the exit, take a right and drop down to a small rocky ledge below
+rings	0x20004FB1	Covetous Silver Serpent Ring+1	ng+	Take the shortcut door to next to the Irithyll Dungeon bonfire to a lift. Jump off early to reach a platform where the ring is on a corpse
+rings	0x20004F2F	Lingering Dragoncrest Ring+1	ng+	On a corpse in the water area of Crucifixion Woods near the giant crabs
+rings	0x20004F39	Sage Ring+1	ng+	Climb out onto the roof of the Grand Archives where three flying knights engage you. High atop this roof, you can drop into the inside of the building and then work your way down some rafters. The ring is on a corpse on one of the rafters
+rings	0x20004EDF	Wolf Ring+1	ng+	From the Keep Ruins bonfire, exit and circle the building
+rings	0x2000506F	Ring of the Evil Eye+1	ng+	Behind the large structure right before the Deacons of the Deep boss room
+rings	0x20004EAD	Wood Grain Ring+1	ng+	From the Dancer of the Boreal Valley bonfire, climb the stairs and head left. Continue to the lift and go down. The ring is behind the lift at the bottom
+rings	0x20004E23	Life Ring+3	ng++	Behind the large throne in Dark Firelink
+rings	0x20004E2C	Chloranthy Ring+2	ng++	On a ledge under a bridge that you cross as you progress from the Road of Sacrifices bonfire
+rings	0x20004E36	Havel's Ring+2	ng++	On a wooden beam below the Prison Tower bonfire in Anor Londo
+rings	0x20004E40	Ring of Favor+2	ng++	From the Cleansing Chapel bonfire, head through the door on the left and take a lift up to a tower. Go around the outside of the tower and climb a ladder to the top and then drop down to a slanted platform that leads up to a roof. Turn left and an axe wielding enemy will come out of an alcove. The ring is in this alcove
+rings	0x20004E4A	Ring of Steel Protection+2	ng++	Visible on a platform in the catacombs off the left side of the first long bridge
+rings	0x20004E68	Magic Stoneplate Ring+2	ng++	From the Profaned Capital bonfire, climb down the interior ladder, exit through the hole in the wall, and turn right. The ring will be towards the end of this path
+rings	0x20004E54	Flame Stoneplate Ring+2	ng++	Located in the Smouldering Lake, near Demon Ruins bonfire. Behind a hidden wall where the Black Knight with axe is found. Right beside the Black Knight Sword
+rings	0x20004E5E	Thunder Stoneplate Ring+2	ng++	Backtrack from Dragonslayer Armour bonfire and go left into the building with a lift. Go through an opening on the left to get outside on a ledge. Drop down from that ledge onto a roof and the ring is on the right side
+rings	0x20004E72	Dark Stoneplate Ring+2	ng++	From the Keep Ruins bonfire, look behind the building beyond the three enemies on the bridge
+rings	0x20004FA8	Covetous Gold Serpent Ring+2	ng++	In the area accessible after defeating the Nameless King
+rings	0x20004FB2	Covetous Silver Serpent Ring+2	ng++	Visible on a ledge just below Flynn's Ring in the Siegward/Fire Demon area of the Undead Settlement
+rings	0x20004F30	Lingering Dragoncrest Ring+2	ng++	Climb high onto the roof of the Grand Archives where three flying knights engage you. The ring is in an alcove on the roof immediately above the area where the knights land
+rings	0x20004F3A	Sage Ring+2	ng++	From the Dancer of the Boreal Valley bonfire, climb the ladder and head left. Once outside, follow the path to a lift and jump off halfway down. Head left and fall onto a platform, then jump to an adjacent platform where the ring is
+rings	0x20004EE0	Wolf Ring+2	ng++	On the left immediately outside the first boss door
+rings	0x20005070	Ring of the Evil Eye+2	ng++	In a corner behind some barrels in the room in High Wall of Lothric where Greirat's cell key and the first Estus Shard is found
+rings	0x20004EAE	Wood Grain Ring+2	ng++	In Irithyll of the Boreal Valley, after exiting the building with a Silver Knight shooting you with a greatbow, there are stairs to the left but instead turn right and look around the corner for the ring
+rings	0x20005208	Chillbite Ring	dlc	Given by Sister Friede after talking to her twice (Ashes of Ariandel DLC)
+rings	0x20004E2D	Chloranthy Ring+3	dlc	From the Shared Grave Bonfire follow the path up past the bridge and into the Church. Take a left up the stairs. On the right theres should be an invisible wall/ path to an elevator. Take it up and on your right is a alcove you roll/walk into. Make a right from there and fall through the hole and pick up the ring (The Ringed City DLC)
+rings	0x20004E4B	Ring of Steel Protection+3	dlc	Immediately after The Dreg Heap bonfire, head forward and past the horde of enemies to a corpse. When you try to grab it you will fall and the ceiling will break, and you will fall. Once at the bottom, out the only door, there will be an angel-like hollow firing projectiles at you. Drop down and run past it and take cover behind the building. Now circle around to the other side of the building along the planks (leaving yourself exposed to the Angel's beams) to find a corpse with the ring (The Ringed City DLC)
+rings	0x20004EE1	Wolf Ring+3	dlc	Dropped by Seeker of the Spurned (The Ringed City DLC)
+rings	0x20004E41	Ring of Favor+3	dlc	Can be found on a corpse in The Dreg Heap, up a large root in the swamp just after the Earthen Peak Ruins bonfire (The Ringed City DLC)
+rings	0x20004FA9	Covetous Gold Serpent Ring+3	dlc	All the way down the stairs from the Shira and and left and up the ladder immediately on your left in the swamp. Double back across the bridge, defeating the two Ringed Knights. On a corpse in a room past them with Lapp inside (The Ringed City DLC)
+rings	0x20004FB3	Covetous Silver Serpent Ring+3	dlc	After meeting the first angel that shoots at you fall down onto the perch and continue into the open door archway. From there you should see 2 Knight enemies and on the right hand side there is an area you enter. You make a right and you should be in some small quarter areas. Proceed all the way to the furthest wall north of you. Turn to the left and hit it to reveal an illusory wall. Climb the stairs there and just before you obtain Great Soul Dreg on your left, is a balcony. From that balcony you must drop down and there is your ring (The Ringed City DLC)
+rings	0x20004E37	Havel's Ring+3	dlc	Just below where you get invaded by Dark Spirit Ledo, on the ledges above the swamp (The Ringed City DLC)
+rings	0x20005071	Ring of the Evil Eye+3	dlc	Dropped from a mimic inside the spiral crypt across the bridge from the Ringed City Streets bonfire shortcut (The Ringed City DLC)
+infusion	300	Refined	base	Available from start, requires Refined Gem
+infusion	1300	Raw	base	Available from start, requires Raw Gem
+infusion	600	Fire	base	Available from start, requires Fire Gem
+infusion	100	Heavy	base	Available after acquiring Farron Coal from Road of Sacrifices, requires Heavy Gem
+infusion	200	Sharp	base	Available after acquiring Farron Coal from Road of Sacrifices, requires Sharp Gem
+infusion	1100	Poison	base	Available after acquiring Farron Coal from Road of Sacrifices, requires Poison Gem
+infusion	500	Crystal	base	Available after acquiring Sage's Coal from Farron Keep, requires Crystal Gem
+infusion	1400	Blessed	base	Available after acquiring Sage's Coal from Farron Keep, requires Blessed Gem
+infusion	900	Deep	base	Available after acquiring Sage's Coal from Farron Keep, requires Deep Gem
+infusion	1000	Dark	base	Available after acquiring Profaned Coal from Irithyll Dungeon, requires Dark Gem
+infusion	1200	Blood	base	Available after acquiring Profaned Coal from Irithyll Dungeon, requires Blood Gem
+infusion	1500	Hollow	base	Available after acquiring Profaned Coal from Irithyll Dungeon, requires Hollow Gem
+infusion	800	Lightning	base	Available after acquiring Giant's Coal from Anor Londo, requires Lightning Gem
+infusion	400	Simple	base	Available after acquiring Giant's Coal from Anor Londo, requires Simple Gem
+infusion	700	Chaos	base	Available after acquiring Giant's Coal from Anor Londo, requires Chaos Gem
+gestures	0	Point Forward	base	Available from the start
+gestures	1	Point Up	base	Available from the start
+gestures	2	Point Down	base	Available from the start
+gestures	3	Wave	base	Available from the start
+gestures	4	Beckon	base	Talk to Yoel of Londor not far from the Foot of the High Wall bonfire
+gestures	5	Call Over	base	Received after trading a Homeward Bone with Pickle Pee, Pump-a-Rum Crow
+gestures	6	Welcome	base	Talk to the Cornyx of the Great Swamp in the Undead Settlement, and accept his services. Talk to him again at Firelink Shrine to get the gesture
+gestures	7	Applause	base	Received by talking to Leonhard after defeating the Darkwraith in High Wall of Lothric at his request
+gestures	8	Quiet Resolve	base	Finish Anri of Astora's questline up to Irithyll of the Boreal Valley. They will grant you the gesture when speaking to them at the Church of Yorshka Bonfire
+gestures	9	Jump for Joy	base	Available from the start
+gestures	10	Joy	base	Available from the start
+gestures	11	Rejoice	base	Received during the Siegward of Catarina questline
+gestures	12	Hurrah!	base	Talk to Blacksmith Andre
+gestures	13	Praise the Sun	base	Received from praying at the Altar of Sunlight in Lothric Castle, near the Dragonslayer Armour boss fight
+gestures	14	My Thanks!	base	Obtained from Knight Slayer Tsorig deep in the Demon Ruins, regardless of who wins the fight
+gestures	15	Bow	base	Available from the start
+gestures	16	Proper Bow	base	Kill Yellowfinger Heysel, the NPC invader in Farron Keep. Then give a pale tongue to the Rosaria's Fingers covenant. Yellowfinger Heysel's summon sign appears next to the tower full of slugs near the Keep Ruins bonfire. Summon her to receive the gesture. Abyss Watchers must be alive
+gestures	17	Dignified Bow	base	Received from meeting Yuria of Londor
+gestures	18	Duel Bow	base	Received after summoning Londor Pale Shade before Abyss Watchers or Pontiff Sulyvahn
+gestures	19	Legion Etiquette	base	Pray to the Old Wolf of Farron in the Farron Swamp
+gestures	20	Darkmoon Loyalty	base	Received from speaking with Sirris of the Sunless Realms in Firelink Shrine after she arrives
+gestures	21	By My Sword	base	Received from summoning Black Hand Gotthard. He will perform the gesture as he is summoned
+gestures	22	Prayer	base	Received from Irina of Carim
+gestures	23	Silent Ally	base	Given by Orbeck of Vinheim once you buy Aural Decoy, Farron Flashsword, Pestilent Mist, and Spook
+gestures	24	Rest	base	Received after resting at a bonfire for the first time
+gestures	25	Collapse	base	Received from meeting Hawkwood
+gestures	26	Patches Squat	base	Talk to Patches while he's sitting in Firelink Shrine
+gestures	27	Prostration	base	Received from Patches after replying no when he asks for forgiveness, or after confronting him in the Cathedral of the Deep after he lowers the bridge with "You know who I am"
+gestures	28	Toast	base	Received by talking to Siegward of Catarina after defeating the demon in Undead Settlement
+gestures	29	Sleep	base	After receiving the Toast gesture from Siegward of Catarina, wait for him to go to sleep. Then talk to him again
+gestures	30	Curl Up	base	Talk to Greirat of the Undead Settlement after giving him Loretta's bone and resting at the bonfire
+gestures	31	Stretch Out	base	Found on the corpse of Laddersmith Gilligan on the first bonfire in Profaned Capital
+gestures	32	Path of The Dragon	base	Received from corpse after Oceiros, the Consumed King

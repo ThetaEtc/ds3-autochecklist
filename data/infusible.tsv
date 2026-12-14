@@ -1,0 +1,141 @@
+# base weapon id	name (weapons and shields that can be infused)
+0x000F4240	Dagger
+0x000F6950	Bandit's Knife
+0x000F9060	Parrying Dagger
+0x000FDE80	Rotten Ghru Dagger
+0x00102CA0	Harpe
+0x0010A1D0	Corvian Greatknife
+0x001E8480	Shortsword
+0x001EAB90	Longsword
+0x001ED2A0	Broadsword
+0x001EF9B0	Broken Straight Sword
+0x001F6EE0	Lothric Knight Sword
+0x00205940	Rotten Ghru Curved Sword
+0x002191C0	Astora Straight Sword
+0x0021B8D0	Barbed Straight Sword
+0x002DC6C0	Estoc
+0x002DEDD0	Mail Breaker
+0x002E14E0	Rapier
+0x002E3BF0	Ricard's Rapier
+0x003D3010	Shotel
+0x003D7E30	Scimitar
+0x003DA540	Falchion
+0x003DCC50	Carthus Curved Sword
+0x003DF360	Carthus Curved Greatsword
+0x003E6890	Painting Guardian's Curved Sword
+0x003EB6B0	Carthus Shotel
+0x004C4B40	Uchigatana
+0x004C7250	Washing Pole
+0x004CC070	Black Blade
+0x005B8D80	Bastard Sword
+0x005BDBA0	Claymore
+0x005C29C0	Zweihander
+0x005C50D0	Greatsword
+0x005C9EF0	Astora Greatsword
+0x005CC600	Murakumo
+0x005D1420	Lothric Knight Greatsword
+0x005DB060	Flamberge
+0x005DD770	Exile Greatsword
+0x005E73B0	Cathedral Knight Greatsword
+0x005F3700	Dark Sword
+0x00609690	Drakeblood Greatsword
+0x006ACFC0	Hand Axe
+0x006AF6D0	Battle Axe
+0x006B1DE0	Brigand Axe
+0x006B6C00	Crescent Axe
+0x006B9310	Greataxe
+0x006C0840	Dragonslayer's Axe
+0x006C5660	Thrall Axe
+0x006D19B0	Man Serpent Hatchet
+0x007A1200	Club
+0x007A3910	Mace
+0x007A6020	Morning Star
+0x007A8730	Reinforced Club
+0x007AFC60	Large Club
+0x007B4A80	Great Club
+0x007BBFB0	Great Mace
+0x007C8300	Great Wooden Hammer
+0x007DBB80	Warpick
+0x007DE290	Pickaxe
+0x007E57C0	Blacksmith Hammer
+0x007EA5E0	Spiked Mace
+0x00895440	Spear
+0x00897B50	Winged Spear
+0x0089C970	Partizan
+0x008A8CC0	Greatlance
+0x008AB3D0	Lothric Knight Long Spear
+0x008B2900	Rotten Ghru Spear
+0x008C6180	Pike
+0x008ADAE0	Heavy Four-pronged Plow
+0x00989680	Great Scythe
+0x0098BD90	Lucerne
+0x0098E4A0	Glaive
+0x00990BB0	Halberd
+0x0099CF00	Great Corvian Scythe
+0x0099F610	Winged Knight Halberd
+0x009AB960	Red Hilted Halberd
+0x00A7D8C0	Claw
+0x00A7FFD0	Caestus
+0x00A826E0	Manikin Claws
+0x00B71B00	Whip
+0x00B7DE50	Notched Whip
+0x00F42400	Sellsword Twinblades
+0x00F47220	Warden Twinblades
+0x00F49930	Winged Knight Twinaxes
+0x00F4E750	Great Machete
+0x00F50E60	Brigand Twindaggers
+0x00F53570	Gotthard Twinswords
+0x00F58390	Onikiri and Ubadachi
+0x00F5AAA0	Drang Twinspears
+0x00F61FD0	Drang Hammers
+0x01312D00	Buckler
+0x01315410	Small Leather Shield
+0x0131A230	Round Shield
+0x0131C940	Large Leather Shield
+0x01323E70	Hawkwood's Shield
+0x01326580	Iron Round Shield
+0x0132DAB0	Wooden Shield
+0x013301C0	Kite Shield
+0x013328D0	Ghru Rotshield
+0x01339E00	Target Shield
+0x0133C510	Elkhorn Round Shield
+0x0133EC20	Warrior's Round Shield
+0x01341330	Caduceus Round Shield
+0x01343A40	Red and White Round Shield
+0x01346150	Plank Shield
+0x01348860	Leather Shield
+0x0134AF70	Crimson Parma
+0x0134D680	Eastern Iron Shield
+0x0134FD90	Llewellyn Shield
+0x01354BB0	Golden Falcon Shield
+0x01409650	Lothric Knight Shield
+0x01410B80	Knight Shield
+0x014180B0	Carthus Shield
+0x01426B10	Spiked Shield
+0x01429220	Pierce Shield
+0x0142B930	East-West Shield
+0x0142E040	Sunlight Shield
+0x01435570	Spider Shield
+0x0143A390	Sunset Shield
+0x0143F1B0	Blue Wooden Shield
+0x014418C0	Silver Eagle Kite Shield
+0x01443FD0	Stone Parma
+0x01448DF0	Porcine Shield
+0x0144DC10	Wargod Wooden Shield
+0x014FD890	Lothric Knight Greatshield
+0x014FFFA0	Cathedral Knight Greatshield
+0x0150EA00	Black Iron Greatshield
+0x01513820	Twin Dragon Greatshield
+0x0151AD50	Bonewheel Shield
+0x0151D460	Stone Greatshield
+0x00118C30	Murky Hand Scythe
+0x003EDDC0	Follower Sabre
+0x006159E0	Harald Curved Greatsword
+0x006D67D0	Millwood Battle Axe
+0x008CD6B0	Follower Javelin
+0x008D24D0	Lothric War Banner
+0x009B2E90	Splitleaf Greatsword
+0x00A89C10	Crow Talons
+0x00F5F8C0	Giant Door Shield
+0x00F66DF0	Crow Quills
+0x0135C0E0	Follower Shield
