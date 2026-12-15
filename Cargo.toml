@@ -1,6 +1,6 @@
 [package]
 name = "ds3-autochecklist"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Dark Souls 3 AutoChecklist: what you still need for the collection achievements, read from your save"
 license = "MIT"

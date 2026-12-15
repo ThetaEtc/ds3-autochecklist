@@ -105,7 +105,7 @@ dependencies = [
 
 [[package]]
 name = "ds3-autochecklist"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes",
  "bcdec_rs",
