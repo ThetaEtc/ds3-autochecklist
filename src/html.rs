@@ -196,6 +196,7 @@ fn game_json(game: &HashMap<String, GameItem>) -> String {
 const FONT: &[u8] = include_bytes!("../data/fonts/cinzel-latin.woff2");
 const SERIF_LATIN: &[u8] = include_bytes!("../data/fonts/ebgaramond-600-latin.woff2");
 const SERIF_CYRILLIC: &[u8] = include_bytes!("../data/fonts/ebgaramond-600-cyrillic.woff2");
+const FAVICON: &[u8] = include_bytes!("../data/favicon.png");
 
 fn base64(b: &[u8]) -> String {
     const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -268,6 +269,7 @@ pub fn render(
         .replacen("/*DATA*/null", &j, 1)
         .replacen("/*WIKI*/null", &WIKI_JSON.replace("</", "<\\/"), 1)
         .replacen("/*GAME*/null", &game_json(game).replace("</", "<\\/"), 1)
+        .replacen("/*FAVICON*/", &format!("data:image/png;base64,{}", base64(FAVICON)), 1)
         .replacen("/*FONT*/", &format!("data:font/woff2;base64,{}", base64(FONT)), 1)
         .replacen("/*SERIF_LATIN*/", &format!("data:font/woff2;base64,{}", base64(SERIF_LATIN)), 1)
         .replacen("/*SERIF_CYRILLIC*/", &format!("data:font/woff2;base64,{}", base64(SERIF_CYRILLIC)), 1)

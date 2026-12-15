@@ -25,7 +25,7 @@ server when you open the page; without internet you see simple placeholders.
 
 Item icons, official item names and short descriptions (English and Russian)
 are read from your own Dark Souls III install, found through your Steam
-libraries. Nothing from the game is included in this program: the icons are
+libraries. None of them are included in this program: the icons are
 saved next to the report in `%LOCALAPPDATA%\ds3-autochecklist\icons`. The game
 files are only read, never changed. Without the game installed the page still
 works, just with placeholder icons.
@@ -53,5 +53,8 @@ same folder.
 - Title font: [Cinzel](https://github.com/NDISCOVER/Cinzel) by The Cinzel Project Authors, SIL Open Font License 1.1 (`data/fonts/OFL.txt`).
 - Heading font: [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by The EB Garamond Project Authors, SIL Open Font License 1.1 (`data/fonts/OFL-EBGaramond.txt`).
   `tools/` holds the one-off scripts that built it.
+- Program icon: the "The Dark Soul" achievement picture from Steam, © Bandai Namco
+  Entertainment / FromSoftware, with a tick added (`tools/make_icon.ps1`). It is not
+  covered by the MIT license.
 
 Unofficial fan-made tool, not affiliated with FromSoftware or Bandai Namco.
