@@ -3,14 +3,16 @@
 <title>Dark Souls 3 AutoChecklist</title>
 <style>
 :root{
-  --bg:#0d0c0b;--surface:#171513;--surface-2:#1f1c19;--line:#2f2a24;--line-2:#433b31;
+  --bg:#0d0b09;--surface:#171410;--surface-2:#1f1b15;--line:#2f2920;--line-2:#443a2c;
   --text:#ece4d6;--muted:#a3978a;--faint:#8a7f71;
-  --gold:#d4b06a;--gold-dim:#8a6f3e;
-  --have:#6fae6a;--have-bg:#1c2a1b;--have-line:#3f6b3c;
-  --now:#e8a05a;--now-bg:#2a1d12;--now-line:#6e4a28;
+  --gold:#d1ad5c;--gold-dim:#86692e;
+  --have:#7dab5e;--have-bg:#1d2915;--have-line:#456b35;
+  --now:#e38c42;--now-bg:#2a190d;--now-line:#704020;
   --focus:#f0d08a;
-  --gold-2:#c9a96a;--gold-hi:#f4e3bd;--text-2:#c2b7a6;--line-3:#2a241c;
+  --gold-2:#c6a45a;--gold-hi:#f3e2b2;--text-2:#c2b7a6;--line-3:#2a241c;
   --r:3px;
+  --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  --quill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 1C7 1.4 4 4.2 2.6 8.6L1.5 11l2.2-1.2C8 8.2 10.6 5 11 1zM2.6 8.6 6.4 4.8' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");
   --serif:"EB Garamond","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
   --sans:"Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
@@ -44,16 +46,16 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .brand.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--hero) center 18%/cover;opacity:.4;
   -webkit-mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
-.refresh{background:var(--surface);border:1px solid var(--line-2);border-radius:2px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:13px}
-.refresh:hover{border-color:var(--gold-dim)}
+.refresh{background:rgba(240,225,195,.045);border:1px solid transparent;border-radius:2px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:13px}
+.refresh:hover{background:rgba(240,225,195,.09);color:var(--gold-hi)}
 .refresh:disabled{opacity:.5;cursor:default}
 .who{color:var(--muted);font-size:14px}
 .who.off{color:var(--now)}
 .right{margin-left:auto;display:flex;gap:8px;align-items:center}
-.pick{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:2px}
+.pick{display:inline-flex;padding:2px}
 .pick button{background:none;border:0;padding:4px 10px;border-radius:1px;cursor:pointer;color:var(--muted);font-size:13px}
 .pick button:hover{color:var(--text)}
-.pick button[aria-pressed=true]{background:var(--surface-2);color:#f1e2bf;box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.pick button[aria-pressed=true]{color:var(--gold-hi);box-shadow:inset 0 -1px 0 var(--gold)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px 10px;cursor:pointer;text-align:left;color:var(--muted);transition:color .15s,border-color .15s}
 .tab:hover{color:var(--text)}
@@ -67,10 +69,10 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .aico svg{width:20px;height:20px}
 .aico.locked img{filter:grayscale(.85) sepia(.25) brightness(.8)}
 .aico.got{border-color:var(--have-line)}
-.aico.got::after{content:"✓";position:absolute;right:1px;bottom:0;font:700 11px/1 var(--sans);color:#0d0c0b;background:var(--have);border-radius:3px;padding:1px 2px}
+.aico.got::after{content:"";position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:2px;background:var(--have) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3' fill='none' stroke='%230d0c0b' stroke-width='2'/%3E%3C/svg%3E") center/9px no-repeat}
 .aico.lg{width:64px;height:64px;border-radius:3px}
 .aico.lg svg{width:32px;height:32px}
-.aico.lg.got::after{font-size:13px;padding:2px 3px}
+.aico.lg.got::after{width:17px;height:17px;background-size:12px}
 .cathead .lead{display:flex;gap:16px;align-items:flex-end}
 .cathead .st{font-size:13.5px;margin-top:8px;color:var(--muted)}
 .cathead .st.ok{color:var(--have)}
@@ -85,12 +87,13 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 
 /* header buttons */
 .tools{display:flex;gap:8px;flex-wrap:wrap}
-.tool{display:inline-flex;align-items:center;gap:8px;background:#121110;border:1px solid #4a3e2e;color:#d9c49a;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:2px;min-height:34px}
-.tool:hover{border-color:var(--gold-2);color:var(--gold-hi)}
+.tool{display:inline-flex;align-items:center;gap:8px;background:rgba(240,225,195,.045);border:1px solid transparent;color:#d9c49a;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:2px;min-height:34px}
+.tool:hover{background:rgba(240,225,195,.09);color:var(--gold-hi)}
 .tool b{color:var(--gold-hi);font-weight:600;font-variant-numeric:tabular-nums}
 .tool svg{width:16px;height:16px;flex:0 0 16px}
-.tool.warn{color:#e8964a;border-color:#6e4a28}
-.tool.warn b{color:#f4c48c}
+.tool.warn{color:var(--now);background:rgba(227,140,66,.08)}
+.tool.warn:hover{background:rgba(227,140,66,.14);color:#f4bf86}
+.tool.warn b{color:#f4bf86}
 
 /* side panel */
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
@@ -147,19 +150,19 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .big .bar i{display:block;height:100%;background:var(--have);transition:width .3s}
 .about{color:var(--muted);margin:8px 0 16px;max-width:85ch;font-size:15px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:3px}
+.seg{display:inline-flex;padding:3px}
 .seg button{background:none;border:0;padding:7px 14px;border-radius:1px;cursor:pointer;color:var(--muted);font-size:14px;min-height:36px;transition:color .15s}
 .seg button:hover{color:var(--text)}
-.seg button[aria-pressed=true]{background:#221d17;color:#f1e2bf;box-shadow:inset 0 0 0 1px var(--gold-dim)}
-.search{flex:1 1 220px;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:8px 12px;min-height:40px;transition:border-color .15s}
-.search{border-color:#5c5246}
-.search:hover,.search:focus{border-color:var(--gold-dim)}
+.seg button[aria-pressed=true]{color:var(--gold-hi);box-shadow:inset 0 -2px 0 var(--gold)}
+.search{flex:1 1 220px;max-width:340px;background:rgba(240,225,195,.04);border:1px solid transparent;border-bottom-color:#5c5246;border-radius:2px 2px 0 0;padding:8px 12px;min-height:40px;transition:border-color .15s,background .15s}
+.search:hover{border-bottom-color:var(--gold-dim)}
+.search:focus{border-bottom-color:var(--gold);background:rgba(240,225,195,.07)}
 .search::placeholder{color:var(--faint)}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-bottom:40px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
-.card.complete{background:#141613;border-color:#25301f}
+.card.complete{background:#141510;border-color:#28301d}
 .paper .card{position:relative;isolation:isolate;background:none;border-style:solid;border-width:8px 22px 9px 8px;border-radius:0;border-image:url(icons/paper.png) 10 40 12 10 fill stretch;padding:10px 6px 10px 10px}
 /* evens out the blotches of the stretched texture and warms it toward the page */
 .paper .card::before{content:"";position:absolute;inset:-5px -17px -6px -5px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(20,17,14,.45),rgba(14,12,10,.68));
@@ -187,8 +190,9 @@ details.loc .wiki{margin-top:8px;font-size:12px;color:var(--faint)}
 details.loc .wiki a{color:var(--faint);text-decoration-color:rgba(138,127,113,.4);text-underline-offset:2px;transition:color .15s}
 details.loc .wiki a:hover{color:var(--gold);text-decoration-color:currentColor}
 .nw{white-space:nowrap}
-.npc{display:inline-block;margin-left:8px;font:600 11px/16px var(--sans);letter-spacing:.08em;color:#c99063;border:1px solid rgba(110,74,40,.75);border-radius:2px;padding:0 5px;vertical-align:3px;cursor:help}
-.done-badge{margin-left:auto;flex:0 0 auto;color:var(--have);font-size:12.5px;font-weight:600;white-space:nowrap}
+.npc{display:inline-block;margin-left:8px;font:600 11px/16px var(--sans);letter-spacing:.08em;color:#d08a52;border:1px solid rgba(112,64,32,.8);border-radius:2px;padding:0 5px;vertical-align:3px;cursor:help}
+.done-badge{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;color:var(--have);font-size:12.5px;font-weight:600;white-space:nowrap}
+.done-badge::before{content:"";width:10px;height:10px;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
 
 /* toggle buttons */
 .toggles{display:flex;gap:6px;flex-wrap:wrap}
@@ -198,19 +202,21 @@ details.loc .wiki a:hover{color:var(--gold);text-decoration-color:currentColor}
 .tg .box{width:18px;height:18px;border-radius:1px;border:1px solid #6b6053;background:#0b0a09;display:grid;place-items:center;flex:0 0 18px}
 .tg .box svg{width:12px;height:12px;opacity:0}
 .tg small{color:var(--faint);font-size:12px;letter-spacing:.03em}
-.tg[aria-pressed=true]{background:rgba(28,42,27,.6);border-color:var(--have-line);color:#d3e6cf}
-.tg[aria-pressed=true]:hover{border-color:#5d8f58}
-.tg[aria-pressed=true] .box{background:#16210f;border-color:var(--have)}
+/* owned: the whole button is filled */
+.tg[aria-pressed=true]{background:var(--have);border-color:var(--have);color:var(--bg)}
+.tg[aria-pressed=true]:hover{background:#8dbb6c;border-color:#8dbb6c;color:var(--bg)}
+.tg[aria-pressed=true] .box{background:var(--bg);border-color:var(--bg)}
 .tg .box path{stroke:var(--have)}
 .tg[aria-pressed=true] .box svg{opacity:1}
-.tg[aria-pressed=true] small{color:#9cc497}
-.tg .src{font-size:11px;color:var(--faint);margin-left:2px}
+.tg[aria-pressed=true] small{color:rgba(13,11,9,.72)}
+.tg[aria-pressed=true] .src{background:var(--bg)}
+.tg .src{display:inline-block;width:11px;height:11px;margin-left:2px;background:var(--faint);-webkit-mask:var(--quill) center/contain no-repeat;mask:var(--quill) center/contain no-repeat}
 /* marked by hand: a gold, dashed box */
 .tg.manual .box{border-style:dashed;border-color:var(--gold-dim)}
 .tg.manual[aria-pressed=true] .box{border-style:solid;border-color:var(--gold)}
 .tg.manual[aria-pressed=true] .box path{stroke:var(--gold)}
 
-.hint{background:var(--now-bg);border:1px solid var(--now-line);color:#f3c79a;border-radius:2px;padding:7px 10px;font-size:13.5px}
+.hint{background:var(--now-bg);border:1px solid var(--now-line);color:#f2bb86;border-radius:2px;padding:7px 10px;font-size:13.5px}
 details.loc{font-size:13.5px;color:#cdc2b2}
 details.loc summary{cursor:pointer;color:#c9a96a;font-size:13.5px;letter-spacing:.02em;list-style:none;display:flex;align-items:center;gap:8px;min-height:28px;transition:color .15s}
 details.loc summary:hover{color:var(--focus)}
@@ -313,7 +319,7 @@ const T = {
     hintGem: s => `${s} уже у тебя: сходи к Андрею`,
     gems: n => `Самоцветов в инвентаре: ${n}`,
     npcTip: "Выдаёт NPC: можно упустить, если он погибнет или уйдёт",
-    base: "Обычное", where: "Где найти", whereIs: "Где находится", collected: "✓ собрано",
+    base: "Обычное", where: "Где найти", whereIs: "Где находится", collected: "собрано",
     fMissing: "Не хватает", fAll: "Всё", fHave: "Собрано", search: "Поиск по названию или месту…", filter: "Что показывать", chars: "Персонаж",
     elsewhere: n => `Здесь ничего, но совпадений в других отметках: ${n}`, showAll: "Показать всё",
     allDone: "В этой категории всё собрано!", nothing: "Ничего не найдено",
@@ -364,7 +370,7 @@ const T = {
     hintGem: s => `You have ${s}: visit Andre`,
     gems: n => `Gems in inventory: ${n}`,
     npcTip: "Comes from an NPC: can be missed if they die or leave",
-    base: "Base", where: "Where to find", whereIs: "Where it is", collected: "✓ collected",
+    base: "Base", where: "Where to find", whereIs: "Where it is", collected: "collected",
     fMissing: "Missing", fAll: "All", fHave: "Collected", search: "Search by name or place…", filter: "What to show", chars: "Character",
     elsewhere: n => `Nothing here, but ${n} match under other filters`, showAll: "Show all",
     allDone: "Everything in this category is collected!", nothing: "Nothing found",
@@ -650,7 +656,7 @@ function card(g, gi) {
       label = m ? `+${m[1]}` : t.base;
       if (it.t === "ng+" || it.t === "ng++") label += ` <small>${it.t.toUpperCase()}</small>`;
     }
-    return `<button class="tg${manual ? " manual" : ""}" aria-pressed="${on}" data-g="${gi}" data-i="${ii}" title="${on ? t.toMiss : t.toHave}${manual ? ". " + t.manual : ""}"><span class="box">${CHECK}</span>${label}${manual ? `<span class="src" aria-hidden="true">✎</span><span class="vh">, ${t.manual}</span>` : ""}</button>`;
+    return `<button class="tg${manual ? " manual" : ""}" aria-pressed="${on}" data-g="${gi}" data-i="${ii}" title="${on ? t.toMiss : t.toHave}${manual ? ". " + t.manual : ""}"><span class="box">${CHECK}</span>${label}${manual ? `<span class="src" aria-hidden="true"></span><span class="vh">, ${t.manual}</span>` : ""}</button>`;
   }).join("");
   const locItems = missing.length ? missing : g.items;
   const loc = `<details class="loc" ${missing.length ? "open" : ""}><summary>${missing.length ? t.where : t.whereIs}</summary>${locItems.map(it => {
