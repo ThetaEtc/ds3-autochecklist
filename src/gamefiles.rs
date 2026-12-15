@@ -534,10 +534,54 @@ fn gestures(arc: &Archives, icon_dir: &Path) -> (HashMap<usize, GameItem>, bool)
     (out, have_paper && have_light)
 }
 
+// The title logo from the title screen, without the edition line under it,
+// its black background turned into transparency.
+fn title_logo(arc: &Archives, icon_dir: &Path) -> bool {
+    let path = icon_dir.join("logo.png");
+    if path.is_file() {
+        return true;
+    }
+    let Some((w, h, rgba)) = arc
+        .read("/menu/02_title.tpf.dcx")
+        .and_then(|b| dcx(&b))
+        .and_then(|t| dds_rgba(tpf_texture(&t, Some("MENU_DS3_LOGO"))?))
+    else {
+        return false;
+    };
+    let lit = |x: usize, y: usize| rgba[(y * w + x) * 4..][..3].iter().any(|&c| c > 40);
+    let row_lit = |y: usize| (0..w).any(|x| lit(x, y));
+    // the first band of lit rows taller than 64px is the title; the edition line comes below it
+    let (mut y, mut band) = (0, None);
+    while y < h && band.is_none() {
+        let start = y;
+        while y < h && row_lit(y) {
+            y += 1;
+        }
+        if y - start > 64 {
+            band = Some((start, y));
+        }
+        y += 1;
+    }
+    let Some((top, bottom)) = band else { return false };
+    let cols: Vec<usize> = (0..w).filter(|&x| (top..bottom).any(|y| lit(x, y))).collect();
+    let (Some(&left), Some(&last)) = (cols.first(), cols.last()) else { return false };
+    let (cw, ch) = (last + 1 - left, bottom - top);
+    let Some(mut c) = crop(w, &rgba, left, top, cw, ch) else { return false };
+    for px in c.chunks_exact_mut(4) {
+        let a = px[0].max(px[1]).max(px[2]);
+        for v in &mut px[..3] {
+            *v = if a == 0 { 0 } else { (*v as u32 * 255 / a as u32) as u8 };
+        }
+        px[3] = a;
+    }
+    fs::write(&path, png(cw, ch, &c)).is_ok()
+}
+
 pub struct GameData {
     pub items: HashMap<u32, GameItem>,
     pub gestures: HashMap<usize, GameItem>,
     pub paper: bool,
+    pub logo: bool,
 }
 
 pub fn load(game: &Path, ids: &[u32], icon_dir: &Path) -> Result<GameData, GameError> {
@@ -566,6 +610,7 @@ pub fn load(game: &Path, ids: &[u32], icon_dir: &Path) -> Result<GameData, GameE
         crate::log::write(&format!("cannot create {}: {e}", icon_dir.display()));
     }
     let (gestures, paper) = gestures(&arc, icon_dir);
+    let logo = title_logo(&arc, icon_dir);
     let mut done: HashSet<u16> = HashSet::new();
     let mut out = HashMap::new();
     for &id in ids {
@@ -602,5 +647,5 @@ pub fn load(game: &Path, ids: &[u32], icon_dir: &Path) -> Result<GameData, GameE
         }
         out.insert(id, item);
     }
-    Ok(GameData { items: out, gestures, paper })
+    Ok(GameData { items: out, gestures, paper, logo })
 }

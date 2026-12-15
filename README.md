@@ -30,6 +30,10 @@ saved next to the report in `%LOCALAPPDATA%\ds3-autochecklist\icons`. The game
 files are only read, never changed. Without the game installed the page still
 works, just with placeholder icons.
 
+The title logo comes from the same install, and the picture behind it from
+Steam's own library cache (`Steam\appcache\librarycache`); both are copied to the
+same folder.
+
 ## Limits
 
 - Items you sold or threw away are not counted, because the save no longer has them.

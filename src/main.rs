@@ -150,6 +150,13 @@ fn game_items(
     let Some(steam_dir) = steam_dir else {
         return (out, None); // reported once as "no_steam"
     };
+    // the art behind the title, copied next to the icons so the page can load it
+    if let Some(hero) = steam::library_hero(steam_dir) {
+        if fs::create_dir_all(icon_dir).and_then(|_| fs::copy(&hero, icon_dir.join("hero.jpg"))).is_ok() {
+            let item = gamefiles::GameItem { icon: Some("hero.jpg".into()), ..Default::default() };
+            out.insert("ui|hero".into(), item);
+        }
+    }
     let Some(game_dir) = gamefiles::find_game_dir(steam_dir) else {
         log::write(&format!("game not found in the Steam libraries of {}", steam_dir.display()));
         return (out, Some(Notice::new("no_game", "").plain(steam_dir.display().to_string())));
@@ -206,6 +213,10 @@ fn game_items(
     if data.paper {
         let paper = gamefiles::GameItem { icon: Some("paper.png".into()), ..Default::default() };
         out.insert("ui|paper".into(), paper);
+    }
+    if data.logo {
+        let logo = gamefiles::GameItem { icon: Some("logo.png".into()), ..Default::default() };
+        out.insert("ui|logo".into(), logo);
     }
     log::write(&format!("game items: {total} wanted, {missing} without an icon or name"));
     let notice = (missing > 0).then(|| Notice::new("game_partial", format!("{missing}/{total}")));
@@ -403,9 +414,10 @@ fn handle(mut s: TcpStream, ctx: &Ctx) {
         "/ping" => respond(s, "200 OK", "text/plain", b"ds3-autochecklist"),
         _ => {
             let name = path.strip_prefix("/icons/").unwrap_or("");
-            let ok = name.ends_with(".png") && name.bytes().all(|c| c.is_ascii_alphanumeric() || b"_-.".contains(&c));
+            let jpg = name.ends_with(".jpg");
+            let ok = (jpg || name.ends_with(".png")) && name.bytes().all(|c| c.is_ascii_alphanumeric() || b"_-.".contains(&c));
             match ok.then(|| fs::read(ctx.out_dir.join("icons").join(name)).ok()).flatten() {
-                Some(png) => respond(s, "200 OK", "image/png", &png),
+                Some(img) => respond(s, "200 OK", if jpg { "image/jpeg" } else { "image/png" }, &img),
                 None => respond(s, "404 Not Found", "text/plain", b""),
             }
         }

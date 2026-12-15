@@ -26,6 +26,16 @@ pub fn steam_dir() -> Option<PathBuf> {
         .filter(|p| p.is_dir())
 }
 
+// Steam's library art for the game: appcache\librarycache\374320, in newer Steam one folder deeper.
+pub fn library_hero(steam: &Path) -> Option<PathBuf> {
+    let dir = steam.join("appcache").join("librarycache").join("374320");
+    let direct = dir.join("library_hero.jpg");
+    if direct.is_file() {
+        return Some(direct);
+    }
+    std::fs::read_dir(&dir).ok()?.flatten().map(|e| e.path().join("library_hero.jpg")).find(|p| p.is_file())
+}
+
 pub fn account_id_from_save(save: &Path) -> Option<u32> {
     let folder = save.parent()?.file_name()?.to_str()?;
     let id = u64::from_str_radix(folder, 16).ok()?;

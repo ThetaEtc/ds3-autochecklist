@@ -4,12 +4,13 @@
 <style>
 :root{
   --bg:#0d0c0b;--surface:#171513;--surface-2:#1f1c19;--line:#2f2a24;--line-2:#433b31;
-  --text:#ece4d6;--muted:#a3978a;--faint:#776c60;
+  --text:#ece4d6;--muted:#a3978a;--faint:#8a7f71;
   --gold:#d4b06a;--gold-dim:#8a6f3e;
   --have:#6fae6a;--have-bg:#1c2a1b;--have-line:#3f6b3c;
   --now:#e8a05a;--now-bg:#2a1d12;--now-line:#6e4a28;
   --focus:#f0d08a;
-  --r:10px;
+  --gold-2:#c9a96a;--gold-hi:#f4e3bd;--text-2:#c2b7a6;--line-3:#2a241c;
+  --r:3px;
   --serif:"EB Garamond","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
   --sans:"Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
@@ -19,6 +20,8 @@ html{scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:rgba(212,176,106,.32);color:#fff6e4}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
 /* header */
@@ -31,28 +34,41 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 .brand{text-align:center;padding:30px 20px 18px}
 h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spacing:.5px}
-.refresh{background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:13px}
+/* the logo from the game's title screen, our name beside it */
+.brand.logo{max-width:1180px;margin:0 auto;padding:30px 20px 18px;text-align:left}
+.brand.logo h1{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+.brand.logo img{display:block;width:min(430px,56vw);height:auto}
+.brand.logo h1 span{font:600 30px/1 Cinzel,var(--serif);letter-spacing:.06em}
+/* Steam's library art for the game, faint behind the title, fading out down and to the sides */
+.brand.hero{position:relative;isolation:isolate;padding-top:46px;padding-bottom:34px}
+.brand.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--hero) center 18%/cover;opacity:.4;
+  -webkit-mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+.refresh{background:var(--surface);border:1px solid var(--line-2);border-radius:2px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:13px}
 .refresh:hover{border-color:var(--gold-dim)}
 .refresh:disabled{opacity:.5;cursor:default}
 .who{color:var(--muted);font-size:14px}
+.who.off{color:var(--now)}
 .right{margin-left:auto;display:flex;gap:8px;align-items:center}
-.pick{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px}
-.pick button{background:none;border:0;padding:4px 10px;border-radius:6px;cursor:pointer;color:var(--muted);font-size:13px}
-.pick button[aria-pressed=true]{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pick{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:2px}
+.pick button{background:none;border:0;padding:4px 10px;border-radius:1px;cursor:pointer;color:var(--muted);font-size:13px}
+.pick button:hover{color:var(--text)}
+.pick button[aria-pressed=true]{background:var(--surface-2);color:#f1e2bf;box-shadow:inset 0 0 0 1px var(--gold-dim)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px 10px;cursor:pointer;text-align:left;color:var(--muted);transition:color .15s,border-color .15s}
 .tab:hover{color:var(--text)}
 .tab[aria-selected=true]{color:var(--text);border-bottom-color:var(--gold)}
+.tab:focus-visible{outline-offset:-2px}
 .tab{display:flex;gap:10px;align-items:center}
 .tab .tx{display:block}
 .tab b{display:block;font-weight:600;font-size:15px}
-.aico{position:relative;flex:0 0 auto;width:36px;height:36px;border-radius:6px;overflow:hidden;background:#0b0a09;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-dim)}
+.aico{position:relative;flex:0 0 auto;width:36px;height:36px;border-radius:2px;overflow:hidden;background:#0b0a09;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-dim)}
 .aico img{width:100%;height:100%;object-fit:cover;display:block}
 .aico svg{width:20px;height:20px}
-.aico.locked img{filter:grayscale(1) brightness(.6)}
+.aico.locked img{filter:grayscale(.85) sepia(.25) brightness(.8)}
 .aico.got{border-color:var(--have-line)}
-.aico.got::after{content:"✓";position:absolute;right:1px;bottom:0;font:700 11px/1 var(--sans);color:#fff;background:var(--have);border-radius:3px;padding:1px 2px}
-.aico.lg{width:64px;height:64px;border-radius:10px}
+.aico.got::after{content:"✓";position:absolute;right:1px;bottom:0;font:700 11px/1 var(--sans);color:#0d0c0b;background:var(--have);border-radius:3px;padding:1px 2px}
+.aico.lg{width:64px;height:64px;border-radius:3px}
 .aico.lg svg{width:32px;height:32px}
 .aico.lg.got::after{font-size:13px;padding:2px 3px}
 .cathead .lead{display:flex;gap:16px;align-items:flex-end}
@@ -64,14 +80,14 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .sbar i{display:block;height:100%;background:var(--have)}
 .dnote{color:var(--faint);font-size:12.5px;margin:12px 0 0}
 .tab small{font-size:12.5px;font-variant-numeric:tabular-nums}
-.mini{height:3px;background:var(--line);border-radius:2px;margin-top:4px;overflow:hidden;width:100%;display:block}
+.mini{height:3px;background:var(--line);border-radius:1px;margin-top:4px;overflow:hidden;width:100%;display:block}
 .mini i{display:block;height:100%;background:var(--have);transition:width .3s}
 
 /* header buttons */
 .tools{display:flex;gap:8px;flex-wrap:wrap}
-.tool{display:inline-flex;align-items:center;gap:8px;background:#121110;border:1px solid #4a3e2e;color:#d9c49a;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:0;min-height:34px}
-.tool:hover{border-color:#c9a96a;color:#f4e3bd}
-.tool b{color:#f4e3bd;font-weight:600;font-variant-numeric:tabular-nums}
+.tool{display:inline-flex;align-items:center;gap:8px;background:#121110;border:1px solid #4a3e2e;color:#d9c49a;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:2px;min-height:34px}
+.tool:hover{border-color:var(--gold-2);color:var(--gold-hi)}
+.tool b{color:var(--gold-hi);font-weight:600;font-variant-numeric:tabular-nums}
 .tool svg{width:16px;height:16px;flex:0 0 16px}
 .tool.warn{color:#e8964a;border-color:#6e4a28}
 .tool.warn b{color:#f4c48c}
@@ -83,15 +99,15 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .drawer[hidden],.backdrop[hidden]{display:none}
 .dh{display:flex;align-items:baseline;gap:10px;padding:18px 20px 12px;border-bottom:1px solid #2a241c}
 .dh h2{margin:0;font:600 22px/1.2 var(--serif);color:#d9c49a}
-.dh span{color:#8c8273;font-size:14px;font-variant-numeric:tabular-nums}
+.dh span{color:var(--faint);font-size:14px;font-variant-numeric:tabular-nums}
 .dh button{margin-left:auto;background:none;border:1px solid #4a3e2e;color:#c2b7a6;font-size:13.5px;padding:4px 12px;cursor:pointer}
-.dh button:hover{border-color:#c9a96a;color:#f4e3bd}
+.dh button:hover{border-color:var(--gold-2);color:var(--gold-hi)}
 .db{overflow:auto;padding:16px 20px 24px;flex:1}
 
 /* notices in the side panel */
 .dn{list-style:none;margin:0;padding:0}
 .dn li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #2a241c}
-.dn .gl{width:20px;height:20px;margin-top:2px;color:#8c8273}
+.dn .gl{width:20px;height:20px;margin-top:2px;color:var(--faint)}
 .dn .gl svg{width:20px;height:20px;display:block}
 .dn li.warn .gl{color:#e8964a}
 .dn b{display:block;font:600 18px/1.25 var(--serif);color:#efe6d4}
@@ -99,13 +115,13 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .dn p{margin:4px 0 0;font-size:15px;line-height:1.5;color:#c2b7a6}
 .dn details{margin-top:6px}
 .dn summary{cursor:pointer;color:#a08654;font-size:13.5px}
-.dn code{display:block;margin-top:4px;font:12.5px/1.5 Consolas,monospace;color:#8c8273;overflow-wrap:anywhere}
-.dlog{color:#6f6559;font-size:13px;margin:14px 0 0;overflow-wrap:anywhere}
+.dn code{display:block;margin-top:4px;font:12.5px/1.5 Consolas,monospace;color:var(--faint);overflow-wrap:anywhere}
+.dlog{color:var(--faint);font-size:13px;margin:14px 0 0;overflow-wrap:anywhere}
 
 /* "you can get these right now", in the side panel */
 .now{background:var(--surface-2);border:1px solid var(--line-2);padding:12px 16px}
 .nw-g+.nw-g{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
-.nw-g h4{margin:0 0 4px;font:600 17px/1.3 var(--serif);color:var(--gold)}
+.nw-g h3{margin:0 0 4px;font:600 17px/1.3 var(--serif);color:var(--gold)}
 .nw-i{margin:7px 0}
 .nw-i b{display:block;font-weight:600;font-size:15.5px;line-height:1.3;color:var(--text)}
 .nw-i span{display:block;font-size:15px;line-height:1.4;color:var(--muted)}
@@ -114,7 +130,7 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 /* darker, muted beige; multiply keeps the paper texture and the torn edges */
 .paper .now::after{content:"";position:absolute;inset:-10px -12px -14px -10px;pointer-events:none;background:#a98c62;opacity:.62;mix-blend-mode:multiply}
 .paper .nw-g+.nw-g{border-top-color:rgba(60,42,22,.35)}
-.paper .nw-g h4{color:#4a3015}
+.paper .nw-g h3{color:#3a2410}
 .paper .nw-i b{color:#140e08}
 .paper .nw-i span{color:#3a2a19}
 .paper .now .about{color:#3a2a19}
@@ -126,70 +142,100 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .big{min-width:240px;flex:0 1 320px}
 .big .num{font-size:15px;color:var(--muted);text-align:right;margin-bottom:6px;font-variant-numeric:tabular-nums}
 .big .num b{color:var(--text);font-size:22px}
-.big .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.big .num .left{color:var(--text)}
+.big .bar{height:8px;background:var(--line);border-radius:1px;overflow:hidden}
 .big .bar i{display:block;height:100%;background:var(--have);transition:width .3s}
 .about{color:var(--muted);margin:8px 0 16px;max-width:85ch;font-size:15px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px}
-.seg button{background:none;border:0;padding:7px 14px;border-radius:6px;cursor:pointer;color:var(--muted);font-size:14px;min-height:36px}
-.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
-.search{flex:1 1 220px;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:3px}
+.seg button{background:none;border:0;padding:7px 14px;border-radius:1px;cursor:pointer;color:var(--muted);font-size:14px;min-height:36px;transition:color .15s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:#221d17;color:#f1e2bf;box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.search{flex:1 1 220px;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:8px 12px;min-height:40px;transition:border-color .15s}
+.search{border-color:#5c5246}
+.search:hover,.search:focus{border-color:var(--gold-dim)}
 .search::placeholder{color:var(--faint)}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-bottom:40px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
 .card.complete{background:#141613;border-color:#25301f}
-.paper .card{background:none;border-style:solid;border-width:8px 22px 9px 8px;border-radius:0;border-image:url(icons/paper.png) 10 40 12 10 fill stretch;padding:10px 6px 10px 10px}
-.paper .card.complete{filter:brightness(.8)}
-.paper .hint{background:none;border-style:solid;border-radius:0;border-image:url(icons/paper_light.png) 12 12 14 12 fill stretch;color:#2b2219;border-width:6px 7px 8px 6px;padding:6px 8px;font-size:14px}
-.card.complete .cimg,.card.complete .ctitle{opacity:.55}
+.paper .card{position:relative;isolation:isolate;background:none;border-style:solid;border-width:8px 22px 9px 8px;border-radius:0;border-image:url(icons/paper.png) 10 40 12 10 fill stretch;padding:10px 6px 10px 10px}
+/* evens out the blotches of the stretched texture and warms it toward the page */
+.paper .card::before{content:"";position:absolute;inset:-5px -17px -6px -5px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(20,17,14,.45),rgba(14,12,10,.68));
+  -webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.paper .card.complete::before{background:rgba(12,11,9,.66)}
+.paper .hint{position:relative;background:none;border-style:solid;border-radius:0;border-image:url(icons/paper_light.png) 12 12 14 12 fill stretch;color:#22180e;border-width:6px 7px 8px 6px;padding:6px 8px;font-size:14px}
+/* the same aged tint as the parchment in the side panel */
+.paper .hint::after{content:"";position:absolute;inset:-6px -7px -8px -6px;pointer-events:none;background:#a98c62;opacity:.62;mix-blend-mode:multiply}
+.card.complete .cimg{opacity:.5}
+.card.complete .ctitle h3{color:var(--muted)}
+.card.complete .ctitle p{color:var(--faint)}
 .card.has-now{border-color:var(--now-line)}
 .chead{display:flex;gap:12px;align-items:flex-start}
-.cimg{width:56px;height:56px;flex:0 0 56px;border-radius:8px;background:#0b0a09;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-dim)}
+.cimg{width:56px;height:56px;flex:0 0 56px;border-radius:2px;background:#0b0a09;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-dim)}
 .cimg svg{width:28px;height:28px}
-.cimg.pic{width:72px;height:72px;flex-basis:72px;background:#1a1714}
+.cimg.pic{width:72px;height:72px;flex-basis:72px;background:#110f0d;border-color:#3a3229}
 .cimg img{width:100%;height:100%;object-fit:contain;display:block}
 .cimg img[src*="gesture_"]{filter:brightness(1.7) contrast(1.1)}
 .ctitle{min-width:0}
-.ctitle h4{margin:0;font:600 17px/1.3 var(--serif)}
-.ctitle p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
-.ctitle .orig{color:var(--faint);font-size:12.5px;margin:0}
+.ctitle h3{margin:0;font:600 17px/1.3 var(--serif);color:#f0e6d2}
+.ctitle p{margin:2px 0 0;color:#ada193;font-size:13.5px}
+.ctitle .orig{color:var(--faint);font-size:12.5px;margin:0;letter-spacing:.01em}
 details.loc .wiki{margin-top:8px;font-size:12px;color:var(--faint)}
-details.loc .wiki a{color:var(--faint)}
-.npc{display:inline-block;margin-left:6px;font:600 11px var(--sans);color:var(--now);border:1px solid var(--now-line);border-radius:999px;padding:0 7px;vertical-align:2px}
+details.loc .wiki a{color:var(--faint);text-decoration-color:rgba(138,127,113,.4);text-underline-offset:2px;transition:color .15s}
+details.loc .wiki a:hover{color:var(--gold);text-decoration-color:currentColor}
+.nw{white-space:nowrap}
+.npc{display:inline-block;margin-left:8px;font:600 11px/16px var(--sans);letter-spacing:.08em;color:#c99063;border:1px solid rgba(110,74,40,.75);border-radius:2px;padding:0 5px;vertical-align:3px;cursor:help}
 .done-badge{margin-left:auto;flex:0 0 auto;color:var(--have);font-size:12.5px;font-weight:600;white-space:nowrap}
 
 /* toggle buttons */
 .toggles{display:flex;gap:6px;flex-wrap:wrap}
-.tg{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:8px;cursor:pointer;
-    background:transparent;border:1px dashed var(--line-2);color:var(--muted);font-size:14px;transition:background .15s,border-color .15s,color .15s}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:2px;cursor:pointer;
+    background:rgba(8,7,6,.35);border:1px solid #3a332b;color:var(--muted);font-size:14px;transition:background .15s,border-color .15s,color .15s}
 .tg:hover{border-color:var(--gold-dim);color:var(--text)}
-.tg .box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--faint);display:grid;place-items:center;flex:0 0 18px}
+.tg .box{width:18px;height:18px;border-radius:1px;border:1px solid #6b6053;background:#0b0a09;display:grid;place-items:center;flex:0 0 18px}
 .tg .box svg{width:12px;height:12px;opacity:0}
-.tg small{color:var(--faint);font-size:12px}
-.tg[aria-pressed=true]{background:var(--have-bg);border:1px solid var(--have-line);color:#cfe8cb}
-.tg[aria-pressed=true] .box{background:var(--have);border-color:var(--have)}
+.tg small{color:var(--faint);font-size:12px;letter-spacing:.03em}
+.tg[aria-pressed=true]{background:rgba(28,42,27,.6);border-color:var(--have-line);color:#d3e6cf}
+.tg[aria-pressed=true]:hover{border-color:#5d8f58}
+.tg[aria-pressed=true] .box{background:#16210f;border-color:var(--have)}
+.tg .box path{stroke:var(--have)}
 .tg[aria-pressed=true] .box svg{opacity:1}
 .tg[aria-pressed=true] small{color:#9cc497}
 .tg .src{font-size:11px;color:var(--faint);margin-left:2px}
+/* marked by hand: a gold, dashed box */
+.tg.manual .box{border-style:dashed;border-color:var(--gold-dim)}
+.tg.manual[aria-pressed=true] .box{border-style:solid;border-color:var(--gold)}
+.tg.manual[aria-pressed=true] .box path{stroke:var(--gold)}
 
-.hint{background:var(--now-bg);border:1px solid var(--now-line);color:#f3c79a;border-radius:8px;padding:7px 10px;font-size:13.5px}
-details.loc{font-size:13.5px;color:#cbbfae}
-details.loc summary{cursor:pointer;color:var(--gold);font-size:13.5px;list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:28px}
+.hint{background:var(--now-bg);border:1px solid var(--now-line);color:#f3c79a;border-radius:2px;padding:7px 10px;font-size:13.5px}
+details.loc{font-size:13.5px;color:#cdc2b2}
+details.loc summary{cursor:pointer;color:#c9a96a;font-size:13.5px;letter-spacing:.02em;list-style:none;display:flex;align-items:center;gap:8px;min-height:28px;transition:color .15s}
+details.loc summary:hover{color:var(--focus)}
+/* a hairline after the heading ties heading, text and source into one block */
+details.loc summary::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(138,111,62,.45),rgba(138,111,62,0))}
 details.loc summary::-webkit-details-marker{display:none}
-details.loc summary::before{content:"▸";transition:transform .15s}
-details.loc[open] summary::before{transform:rotate(90deg)}
-details.loc .v{margin-top:6px} details.loc .v b{color:var(--text);font-weight:600}
+details.loc summary::before{content:"";width:5px;height:5px;margin:0 2px 0 1px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+details.loc[open] summary::before{transform:translateY(-2px) rotate(45deg)}
+details.loc .v{margin-top:6px} details.loc .v b{color:#d9c49a;font-weight:600}
 details.loc p{margin:4px 0}
-.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);grid-column:1/-1}
+.empty{color:var(--muted);padding:30px;text-align:center;border:1px solid var(--line);border-radius:var(--r);grid-column:1/-1}
+.empty button{display:block;margin:10px auto 0;background:none;border:1px solid var(--line-2);border-radius:2px;padding:5px 14px;color:var(--gold);cursor:pointer}
+.empty button:hover{border-color:var(--gold-dim)}
+.empty.done{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--have);border-color:var(--have-line);font:600 19px/1.3 var(--serif)}
+.paper .empty.done{position:relative;border-style:solid;border-width:6px 7px 8px 6px;border-image:url(icons/paper_light.png) 12 12 14 12 fill stretch;color:#22180e}
+.paper .empty.done::after{content:"";position:absolute;inset:-6px -7px -8px -6px;pointer-events:none;background:#a98c62;opacity:.62;mix-blend-mode:multiply}
 footer{color:var(--faint);font-size:13px;padding:20px 0 50px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--faint)}
-footer .safe{color:var(--have)}
-footer button{background:none;border:1px solid var(--line-2);border-radius:6px;padding:5px 12px;color:var(--muted);cursor:pointer;align-self:flex-start}
-@media (max-width:700px){.tool span{display:none}}
-@media (max-width:600px){h1{font-size:30px}.cathead h2{font-size:28px}.grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer .safe{color:var(--muted)}
+footer button{background:none;border:1px solid var(--line-2);border-radius:2px;padding:5px 12px;color:var(--muted);cursor:pointer;align-self:flex-start}
+footer button:hover{border-color:var(--gold-dim);color:var(--text)}
+@media (max-width:700px){.tool span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tabs{-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}}
+@media (max-width:600px){html{scroll-padding-top:220px}h1{font-size:30px}.brand.logo h1 span{font-size:20px}.cathead h2{font-size:28px}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style></head>
 <body>
 <div class="brand"><h1>Dark Souls 3 AutoChecklist</h1></div>
@@ -230,39 +276,51 @@ const GAME = /*GAME*/null || {};
 const G = k => GAME[k] || {};
 const srcName = s => (ui.lang === "ru" ? G("src|" + s).ru : G("src|" + s).en) || s;
 const W = k => (WIKI && WIKI.items[k]) || {};
-const nameOf = it => it.a === "infusion" ? it.n : (ui.lang === "ru" ? G(it.k).ru || W(it.k).name_ru : G(it.k).en) || it.n;
+// Russian: the game's name, unless the game shortened it ("Крист. наводящ. ..."); infusions are named by their gem.
+const nameOf = it => {
+  if (ui.lang !== "ru") return it.a === "infusion" ? it.n : G(it.k).en || it.n;
+  const g = G(it.k).ru || "";
+  if (it.a === "infusion") return g ? g.replace(/\s*самоцвет$/i, "") : it.n;
+  return (/\.(\s|$)/.test(g) && W(it.k).name_ru) || g || W(it.k).name_ru || it.n;
+};
+// Where to find it: wiki text, else our Russian hint, else the English hint.
+const locLines = it => { const w = W(it.k); return (ui.lang === "ru" ? w.loc_ru || (it.hr && [it.hr]) : w.loc_en) || w.loc_en || [it.h]; };
+const npcTo = to => T[ui.lang].npc[to || ""] || T[ui.lang].npc[""];
 const baseName = s => s.replace(/\s*\+\d$/, "");
 const wikiUrl = (lang, title) => `https://darksouls.fandom.com${lang === "ru" ? "/ru" : ""}/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
 const T = {
   ru: {
-    who: (c, d) => `${c.name}, ${c.ng ? "NG+" + c.ng : "первое прохождение"}. Обновлено ${d}`,
+    who: (c, d) => `${c.name}, ${c.ng ? "NG+" + (c.ng > 1 ? c.ng : "") : "первое прохождение"}. Обновлено ${d}`,
+    ago: m => m < 1 ? "только что" : m < 60 ? `${m} мин назад` : m < 1440 ? `${Math.floor(m / 60)} ч назад` : null,
     refresh: "Обновить", offline: "Программа уже закрыта. Запусти ds3-autochecklist.exe снова.",
-    cat: { rings: "Кольца", sorceries: "Колдовство", miracles: "Чудеса", pyromancies: "Пиромантии", infusion: "Инфузии", gestures: "Жесты" },
-    of: "из", left: "осталось", achWord: "Ачивка",
+    cat: { rings: "Кольца", sorceries: "Колдовство", miracles: "Чудеса", pyromancies: "Пиромантии", infusion: "Закалка", gestures: "Жесты" },
+    of: "из", left: "осталось", achWord: "Достижение",
     about: {
       rings: "Нужно 107 колец: обычные версии, версии +1 (NG+) и +2 (NG++), плюс Life Ring+3. Кольца из DLC не нужны. Проданные и выброшенные кольца в сохранении не видны: если такое было, отметь их вручную.",
       spells: "Все заклинания основной игры, без DLC. Заклинание засчитывается, когда оно у тебя в инвентаре.",
-      infusion: "Нужно хотя бы раз сделать каждую из 15 инфузий у Андрея. Отметки поставлены по оружию, которое сейчас лежит в инвентаре и сундуке. Если инфузию делали на оружии, которое потом продали или переделали, отметь её вручную.",
+      infusion: "Нужно хотя бы раз сделать у Андрея каждую из 15 закалок. Отметки поставлены по оружию, которое сейчас лежит в инвентаре и сундуке. Если закаливали оружие, которое потом продали или закалили заново, отметь закалку вручную.",
       gestures: "Жесты прочитаны из сохранения.",
     },
     yes: "Есть", no: "Нет", close: "Закрыть", details: "Подробнее",
     toolNow: "Можно получить", toolSteam: "Достижения", toolNotes: "Не всё удалось прочитать",
     nowTitle: "Можно получить прямо сейчас",
-    nowGive: "Отдай NPC", nowTrade: "Обменяй у Лудлета", nowInfuse: "Инфузии у Андрея", nowGems: "Камни уже есть",
+    nowGive: "Отдай NPC", nowTrade: "Обменяй у Лудлета", nowInfuse: "Закалка у Андрея", nowGems: "Самоцветы уже есть",
     nowNone: "Всё, что можно было получить из вещей в инвентаре, уже получено.",
-    hintTome: s => `${s} уже у тебя: отдай его NPC, и заклинание появится в продаже`,
+    hintTome: (s, to) => `${s} уже у тебя: отдай ${to}, и заклинание появится в продаже`,
+    npc: { Irina: "Ирине из Карима", Cornyx: "Корниксу", Karla: "Карле", Orbeck: "Орбеку", "Irina/Karla": "Ирине или Карле", "": "нужному NPC" },
     hintSoul: s => `${s} уже у тебя: обменяй у Лудлета`,
     hintGem: s => `${s} уже у тебя: сходи к Андрею`,
-    gems: n => `Камней в инвентаре: ${n}`,
+    gems: n => `Самоцветов в инвентаре: ${n}`,
     npcTip: "Выдаёт NPC: можно упустить, если он погибнет или уйдёт",
     base: "Обычное", where: "Где найти", whereIs: "Где находится", collected: "✓ собрано",
-    fMissing: "Не хватает", fAll: "Всё", fHave: "Собрано", search: "Поиск по названию…",
+    fMissing: "Не хватает", fAll: "Всё", fHave: "Собрано", search: "Поиск по названию или месту…", filter: "Что показывать", chars: "Персонаж",
+    elsewhere: n => `Здесь ничего, но совпадений в других отметках: ${n}`, showAll: "Показать всё",
     allDone: "В этой категории всё собрано!", nothing: "Ничего не найдено",
     toHave: "Нажми, чтобы отметить, что это есть", toMiss: "Нажми, чтобы отметить, что этого нет", manual: "отмечено вручную",
     safe: "Только чтение: программа не меняет сохранение и не трогает игру.",
     credits: "Данные: ", wikiSrc: "Источник: Dark Souls Wiki (CC BY-SA)", fan: "Неофициальная фанатская программа, не связана с FromSoftware и Bandai Namco.",
-    reset: "Вернуть отметки из сохранения", resetSure: "Точно? Нажми ещё раз",
+    reset: "Вернуть отметки из сохранения", resetSure: "Точно? Нажми ещё раз", undo: "Отметки сброшены. Отменить",
     steamTitle: "Достижения Steam", steamGot: d => `Получено в Steam ${d}`, steamNot: "Ещё не получено в Steam",
     steamNote: "Данные из Steam на этом компьютере. Иконки загружаются с сервера Steam.",
     gotOn: d => `получено ${d}`, notGot: "не получено",
@@ -284,7 +342,8 @@ const T = {
     },
   },
   en: {
-    who: (c, d) => `${c.name}, ${c.ng ? "NG+" + c.ng : "first playthrough"}. Updated ${d}`,
+    who: (c, d) => `${c.name}, ${c.ng ? "NG+" + (c.ng > 1 ? c.ng : "") : "first playthrough"}. Updated ${d}`,
+    ago: m => m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : null,
     refresh: "Refresh", offline: "The program has already closed. Run ds3-autochecklist.exe again.",
     cat: { rings: "Rings", sorceries: "Sorceries", miracles: "Miracles", pyromancies: "Pyromancies", infusion: "Infusions", gestures: "Gestures" },
     of: "of", left: "left", achWord: "Achievement",
@@ -299,18 +358,20 @@ const T = {
     nowTitle: "You can get these right now",
     nowGive: "Give to an NPC", nowTrade: "Trade with Ludleth", nowInfuse: "Infuse at Andre", nowGems: "Gems you already have",
     nowNone: "Everything your inventory can unlock is already unlocked.",
-    hintTome: s => `You have ${s}: give it to its NPC and the spell goes on sale`,
+    hintTome: (s, to) => `You have ${s}: give it to ${to} and the spell goes on sale`,
+    npc: { Irina: "Irina of Carim", Cornyx: "Cornyx", Karla: "Karla", Orbeck: "Orbeck", "Irina/Karla": "Irina or Karla", "": "its NPC" },
     hintSoul: s => `You have ${s}: trade it with Ludleth`,
     hintGem: s => `You have ${s}: visit Andre`,
     gems: n => `Gems in inventory: ${n}`,
     npcTip: "Comes from an NPC: can be missed if they die or leave",
     base: "Base", where: "Where to find", whereIs: "Where it is", collected: "✓ collected",
-    fMissing: "Missing", fAll: "All", fHave: "Collected", search: "Search by name…",
+    fMissing: "Missing", fAll: "All", fHave: "Collected", search: "Search by name or place…", filter: "What to show", chars: "Character",
+    elsewhere: n => `Nothing here, but ${n} match under other filters`, showAll: "Show all",
     allDone: "Everything in this category is collected!", nothing: "Nothing found",
     toHave: "Click to mark as owned", toMiss: "Click to mark as missing", manual: "marked by hand",
     safe: "Read-only: this tool never changes your save and never touches the game.",
     credits: "Data: ", wikiSrc: "Source: Dark Souls Wiki (CC BY-SA)", fan: "Unofficial fan-made tool, not affiliated with FromSoftware or Bandai Namco.",
-    reset: "Restore marks from the save", resetSure: "Sure? Click again",
+    reset: "Restore marks from the save", resetSure: "Sure? Click again", undo: "Marks restored. Undo",
     steamTitle: "Steam achievements", steamGot: d => `Unlocked on Steam ${d}`, steamNot: "Not unlocked on Steam yet",
     steamNote: "Read from Steam on this computer. Icons load from Steam's servers.",
     gotOn: d => `unlocked ${d}`, notGot: "locked",
@@ -411,7 +472,7 @@ function renderStatic() {
 
 const svg = body => `<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 const GLYPH = {
-  warn: svg('<path d="M12 2.5c1.2 3.6 5.5 6.3 5.5 11.2A5.5 5.5 0 0 1 12 19.2a5.5 5.5 0 0 1-5.5-5.5c0-2.6 1.4-4 2.6-5.3.3 1.6 1 2.6 2.1 3.1-.6-3.1.2-6.3.8-9z" fill="currentColor"/>'),
+  warn: svg('<path d="M12 3l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1.1" fill="currentColor"/>'),
   info: svg('<path d="M12 3l6 9-6 9-6-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 9l2 3-2 3-2-3z" fill="currentColor"/>'),
   now: svg('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/>'),
   steam: svg('<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.6"/>'),
@@ -425,16 +486,16 @@ function notices() {
   return list;
 }
 
-// What the inventory can unlock right now. Names stay in English, as in the game.
+// What the inventory can unlock right now: source name -> items.
 function nowList() {
   const tome = {}, soul = {}, gem = [];
   for (const it of ch ? ch.items : []) {
     if (!it.src || has(it)) continue;
-    if (it.src.kind === "tome") (tome[it.src.name] = tome[it.src.name] || []).push(it.n);
-    if (it.src.kind === "soul") (soul[it.src.name] = soul[it.src.name] || []).push(it.n);
-    if (it.src.kind === "gem") gem.push(it.n);
+    if (it.src.kind === "tome") (tome[it.src.name] = tome[it.src.name] || []).push(it);
+    if (it.src.kind === "soul") (soul[it.src.name] = soul[it.src.name] || []).push(it);
+    if (it.src.kind === "gem") gem.push(it);
   }
-  return { tome, soul, gem, count: Object.keys(tome).length + Object.keys(soul).length + (gem.length ? 1 : 0) };
+  return { tome, soul, gem, count: [...Object.values(tome), ...Object.values(soul)].reduce((n, l) => n + l.length, gem.length) };
 }
 
 function renderTools() {
@@ -456,11 +517,12 @@ function drawerContent(kind) {
   const t = T[ui.lang];
   if (kind === "now") {
     const { tome, soul, gem, count } = nowList();
-    const items = o => Object.entries(o).map(([s, l]) => `<div class="nw-i"><b>${esc(s)}</b><span>${l.map(esc).join(", ")}</span></div>`).join("");
+    const names = l => l.map(it => esc(baseName(nameOf(it)))).join(", ");
+    const items = (o, to) => Object.entries(o).map(([s, l]) => `<div class="nw-i"><b>${esc(srcName(s))}${to ? ` → ${npcTo(l[0].src.to)}` : ""}</b><span>${names(l)}</span></div>`).join("");
     const g = [];
-    if (Object.keys(tome).length) g.push(`<div class="nw-g"><h4>${t.nowGive}</h4>${items(tome)}</div>`);
-    if (Object.keys(soul).length) g.push(`<div class="nw-g"><h4>${t.nowTrade}</h4>${items(soul)}</div>`);
-    if (gem.length) g.push(`<div class="nw-g"><h4>${t.nowInfuse}</h4><div class="nw-i"><b>${t.nowGems}</b><span>${gem.map(esc).join(", ")}</span></div></div>`);
+    if (Object.keys(tome).length) g.push(`<div class="nw-g"><h3>${t.nowGive}</h3>${items(tome, true)}</div>`);
+    if (Object.keys(soul).length) g.push(`<div class="nw-g"><h3>${t.nowTrade}</h3>${items(soul)}</div>`);
+    if (gem.length) g.push(`<div class="nw-g"><h3>${t.nowInfuse}</h3><div class="nw-i"><b>${t.nowGems}</b><span>${gem.map(it => esc(srcName(it.src.name))).join(", ")}</span></div></div>`);
     return [t.nowTitle, String(count), `<section class="now">${g.length ? g.join("") : `<p class="about">${t.nowNone}</p>`}</section>`];
   }
   if (kind === "steam") {
@@ -468,7 +530,7 @@ function drawerContent(kind) {
     const grid = ch.steam.map(a => {
       const name = ui.lang === "ru" ? a.ru : a.en, desc = ui.lang === "ru" ? a.dru : a.den;
       const tip = `${name}\n${desc}\n${a.got != null ? t.gotOn(fmtDate(a.got)) : t.notGot}`;
-      return `<span title="${esc(tip)}">${achIcon(a, "rings")}</span>`;
+      return `<span title="${esc(tip)}" tabindex="0" role="img" aria-label="${esc(tip)}">${achIcon(a, "rings")}</span>`;
     }).join("");
     return [t.steamTitle, `${got} ${t.of} ${all}`, `<div class="sbar"><i style="width:${got / all * 100}%"></i></div><div class="agrid">${grid}</div><p class="dnote">${t.steamNote}</p>`];
   }
@@ -495,6 +557,7 @@ function openDrawer(kind) {
   drawer = kind;
   renderDrawer();
   $("drawer").hidden = $("backdrop").hidden = false;
+  for (const e of document.querySelectorAll(".brand,header,main")) e.inert = true;
   document.body.style.overflow = "hidden";
   $("drawerBody").scrollTop = 0;
   $("drawerClose").focus();
@@ -504,18 +567,52 @@ function closeDrawer() {
   const from = drawer;
   drawer = null;
   $("drawer").hidden = $("backdrop").hidden = true;
+  for (const e of document.querySelectorAll(".brand,header,main")) e.inert = false;
   document.body.style.overflow = "";
   const b = document.querySelector(`.tool[data-d="${from}"]`);
   if (b) b.focus();
 }
 $("drawerClose").onclick = closeDrawer;
 $("backdrop").onclick = closeDrawer;
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+// Esc closes the panel or clears the search; / jumps to the search; 1-6 pick a category; arrows move along the tabs.
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (drawer) closeDrawer();
+    else if (e.target.id === "q" && query) { query = ""; renderCat(); $("q").focus(); }
+    return;
+  }
+  if (drawer || !ch || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const tab = e.target.closest && e.target.closest(".tab");
+  if (tab && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    const i = DATA.cats.findIndex(c => c.id === ui.tab) + (e.key === "ArrowRight" ? 1 : -1);
+    e.preventDefault(); selectTab(DATA.cats[(i + DATA.cats.length) % DATA.cats.length].id, true); return;
+  }
+  if (e.key === "/") { e.preventDefault(); $("q").focus(); return; }
+  const n = +e.key;
+  if (n >= 1 && n <= DATA.cats.length) selectTab(DATA.cats[n - 1].id, false);
+});
 
+// "2026-12-15 12:43" -> minutes since then
+function age() {
+  const m = /^(\d+)-(\d+)-(\d+) (\d+):(\d+)/.exec(DATA.generated || "");
+  return m ? Math.max(0, Math.floor((Date.now() - new Date(m[1], m[2] - 1, m[3], m[4], m[5])) / 60000)) : null;
+}
+let offline = false;
+function renderWho() {
+  if (!ch) return;
+  const t = T[ui.lang], a = age();
+  // "5 мин назад" in place of the date, so the line does not grow; the date stays in the tooltip
+  const rel = a == null ? null : t.ago(a);
+  $("who").textContent = t.who(ch, rel || DATA.generated) + (offline ? ". " + t.offline : "");
+  $("who").title = rel ? DATA.generated : "";
+  $("who").classList.toggle("off", offline);
+}
+setInterval(renderWho, 60000);
 function renderHeader() {
   const t = T[ui.lang];
-  $("who").textContent = t.who(ch, DATA.generated);
+  renderWho();
   const chars = $("chars");
+  chars.setAttribute("aria-label", t.chars);
   chars.hidden = DATA.characters.length < 2;
   chars.innerHTML = DATA.characters.map((c, i) =>
     `<button data-char="${i}" aria-pressed="${i === ui.char}">${esc(c.name)}${c.account ? ` <small>${esc(c.account)}</small>` : ""}</button>`).join("");
@@ -525,7 +622,7 @@ function renderTabs() {
   const t = T[ui.lang];
   $("tabs").innerHTML = DATA.cats.map(c => {
     const [n, tot] = stats(c.id);
-    return `<button class="tab" role="tab" aria-selected="${c.id === ui.tab}" data-tab="${c.id}">${achIcon(achOf(c.id), c.id)}<span class="tx"><b>${t.cat[c.id]}</b><small>${n} ${t.of} ${tot}</small><span class="mini"><i style="width:${n / tot * 100}%"></i></span></span></button>`;
+    return `<button class="tab" role="tab" aria-selected="${c.id === ui.tab}" aria-controls="cat" tabindex="${c.id === ui.tab ? 0 : -1}" data-tab="${c.id}">${achIcon(achOf(c.id), c.id)}<span class="tx"><b>${t.cat[c.id]}</b><small>${n} ${t.of} ${tot}</small><span class="mini"><i style="width:${n / tot * 100}%"></i></span></span></button>`;
   }).join("");
 }
 
@@ -541,60 +638,64 @@ function card(g, gi) {
   const all = g.items.every(has), missing = g.items.filter(it => !has(it));
   const hints = all ? "" : missing.filter(it => it.src).map(it => {
     const f = { tome: t.hintTome, soul: t.hintSoul, gem: t.hintGem }[it.src.kind];
-    return `<div class="hint">${esc(f(srcName(it.src.name)))}</div>`;
+    return `<div class="hint">${esc(f(srcName(it.src.name), npcTo(it.src.to)))}</div>`;
   }).filter((h, i, a) => a.indexOf(h) === i).join("");
   const single = g.items.length === 1;
   const toggles = g.items.map((it, ii) => {
     const on = has(it), manual = it.k in st;
     let label;
-    if (single) label = on ? t.yes : t.no;
+    if (single) label = t.yes;
     else {
       const m = it.n.match(/\+(\d)$/);
       label = m ? `+${m[1]}` : t.base;
       if (it.t === "ng+" || it.t === "ng++") label += ` <small>${it.t.toUpperCase()}</small>`;
     }
-    return `<button class="tg" aria-pressed="${on}" data-g="${gi}" data-i="${ii}" title="${on ? t.toMiss : t.toHave}${manual ? ". " + t.manual : ""}"><span class="box">${CHECK}</span>${label}${manual ? '<span class="src">✎</span>' : ""}</button>`;
+    return `<button class="tg${manual ? " manual" : ""}" aria-pressed="${on}" data-g="${gi}" data-i="${ii}" title="${on ? t.toMiss : t.toHave}${manual ? ". " + t.manual : ""}"><span class="box">${CHECK}</span>${label}${manual ? `<span class="src" aria-hidden="true">✎</span><span class="vh">, ${t.manual}</span>` : ""}</button>`;
   }).join("");
   const locItems = missing.length ? missing : g.items;
   const loc = `<details class="loc" ${missing.length ? "open" : ""}><summary>${missing.length ? t.where : t.whereIs}</summary>${locItems.map(it => {
     const head = single ? "" : `<b>${it.n.match(/\+(\d)$/) ? "+" + it.n.match(/\+(\d)$/)[1] : t.base}${it.t === "ng+" || it.t === "ng++" ? " (" + it.t.toUpperCase() + ")" : ""}:</b>`;
-    const w = W(it.k);
-    const lines = (ui.lang === "ru" ? w.loc_ru : w.loc_en) || w.loc_en || [it.h];
-    return `<div class="v">${head}${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
+    const w = W(it.k), lines = locLines(it);
+    const en = ui.lang === "ru" && !w.loc_ru && !it.hr ? ' lang="en"' : "";
+    return `<div class="v"${en}>${head}${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
   }).join("")}${wikiLink(g)}</details>`;
-  const npc = !all && missing.some(it => it.npc) ? `<span class="npc" title="${t.npcTip}">NPC</span>` : "";
+  const npc = !all && missing.some(it => it.npc) ? `<span class="npc" title="${t.npcTip}" aria-hidden="true">NPC</span>` : "";
   const w0 = W(g.items[0].k);
   const title = baseName(nameOf(g.items[0]));
+  // the NPC mark stays on the line of the title's last word
+  const tw = esc(title), sp = tw.lastIndexOf(" ");
+  const head = npc ? `${tw.slice(0, sp + 1)}<span class="nw">${tw.slice(sp + 1)}${npc}</span>` : tw;
   const orig = ui.lang === "ru" && title !== g.name ? `<p class="orig">${esc(g.name)}</p>` : "";
   const g0 = G(g.items[0].k);
   const eff = (ui.lang === "ru" ? w0.eff_ru || g0.iru : w0.eff_en || g0.ien) || w0.eff_en;
-  const gems = g.items[0].gems != null ? `<p>${t.gems(g.items[0].gems)}</p>` : eff ? `<p>${esc(eff)}</p>` : "";
+  // with a hint on the card, the gem count would only repeat it
+  const gems = g.items[0].gems != null && !hints ? `<p>${t.gems(g.items[0].gems)}</p>` : eff ? `<p>${esc(eff)}</p>` : "";
   return `<article class="card ${all ? "complete" : ""} ${hints ? "has-now" : ""}">
     <div class="chead"><div class="cimg ${g0.i ? "pic" : ""}">${g0.i ? `<img src="icons/${esc(g0.i)}" alt="" loading="lazy" data-fb="${g.items[0].a}">` : icon(g.items[0].a)}</div>
-    <div class="ctitle"><h4>${esc(title)}${npc}</h4>${orig}${gems}</div>${all ? `<span class="done-badge">${t.collected}</span>` : ""}</div>
-    <div class="toggles" role="group" aria-label="${esc(g.name)}">${toggles}</div>${hints}${loc}</article>`;
+    <div class="ctitle"><h3>${head}</h3>${npc ? `<p class="vh">${t.npcTip}</p>` : ""}${orig}${gems}</div>${all ? `<span class="done-badge">${t.collected}</span>` : ""}</div>
+    <div class="toggles" role="group" aria-label="${tw}">${toggles}</div>${hints}${loc}</article>`;
 }
 
 function renderCat() {
   const t = T[ui.lang];
-  const c = DATA.cats.find(x => x.id === ui.tab), [n, tot] = stats(c.id);
+  const c = DATA.cats.find(x => x.id === ui.tab), [n, tot] = stats(c.id), ach = achOf(c.id);
   const q = query.trim().toLowerCase();
-  const list = groups[c.id].map((g, gi) => [g, gi]).filter(([g]) => {
-    const all = g.items.every(has), any = g.items.some(has);
-    if (ui.filter === "missing" && all) return false;
-    if (ui.filter === "have" && !any) return false;
-    return !q || g.name.toLowerCase().includes(q) || baseName(nameOf(g.items[0])).toLowerCase().includes(q);
-  });
+  const match = g => !q || g.name.toLowerCase().includes(q) || baseName(nameOf(g.items[0])).toLowerCase().includes(q)
+    || g.items.some(it => locLines(it).some(l => l.toLowerCase().includes(q)));
+  const shown = g => ui.filter === "missing" ? !g.items.every(has) : ui.filter === "have" ? g.items.some(has) : true;
+  const list = groups[c.id].map((g, gi) => [g, gi]).filter(([g]) => shown(g) && match(g));
+  const elsewhere = q && !list.length ? groups[c.id].filter(match).length : 0;
+  const empty = elsewhere ? `<div class="empty">${t.elsewhere(elsewhere)}<button data-f="all">${t.showAll}</button></div>`
+    : ui.filter === "missing" && !q ? `<div class="empty done">${achIcon(ach, c.id)}${t.allDone}</div>` : `<div class="empty">${t.nothing}</div>`;
   const about = ["sorceries", "miracles", "pyromancies"].includes(c.id) ? t.about.spells : t.about[c.id];
-  const ach = achOf(c.id);
   $("cat").innerHTML = `
-  <div class="cathead"><div class="lead">${achIcon(achOf(c.id), c.id, true)}<div><div class="ach">${t.achWord} ${esc(ach && ui.lang === "ru" ? ach.ru : c.ach)}</div><h2>${t.cat[c.id]}</h2>${ach ? `<div class="st ${ach.got != null ? "ok" : ""}">${ach.got != null ? t.steamGot(fmtDate(ach.got)) : t.steamNot}</div>` : ""}</div></div>
-    <div class="big"><div class="num"><b>${n}</b> ${t.of} ${tot}, ${t.left} ${tot - n}</div><div class="bar"><i style="width:${n / tot * 100}%"></i></div></div></div>
+  <div class="cathead"><div class="lead">${achIcon(achOf(c.id), c.id, true)}<div><div class="ach">${t.achWord} · ${esc(ach && ui.lang === "ru" ? ach.ru : c.ach)}</div><h2>${t.cat[c.id]}</h2>${ach ? `<div class="st ${ach.got != null ? "ok" : ""}">${ach.got != null ? t.steamGot(fmtDate(ach.got)) : t.steamNot}</div>` : ""}</div></div>
+    <div class="big"><div class="num"><b>${n}</b> ${t.of} ${tot}, <span class="left">${t.left} ${tot - n}</span></div><div class="bar"><i style="width:${n / tot * 100}%"></i></div></div></div>
   <p class="about">${about}</p>
-  <div class="toolbar"><div class="seg" role="group">
+  <div class="toolbar"><div class="seg" role="group" aria-label="${t.filter}">
     ${[["missing", t.fMissing], ["all", t.fAll], ["have", t.fHave]].map(([k, l]) => `<button data-f="${k}" aria-pressed="${ui.filter === k}">${l}</button>`).join("")}</div>
     <input class="search" id="q" type="search" placeholder="${t.search}" value="${esc(query)}" aria-label="${t.search}"></div>
-  <div class="grid">${list.length ? list.map(([g, gi]) => card(g, gi)).join("") : `<div class="empty">${ui.filter === "missing" && !q ? t.allDone : t.nothing}</div>`}</div>`;
+  <div class="grid">${list.length ? list.map(([g, gi]) => card(g, gi)).join("") : empty}</div>`;
 }
 
 function renderAll() {
@@ -605,14 +706,20 @@ function renderAll() {
   } else {
     renderHeader(); renderTabs(); renderCat();
   }
-  renderTools(); renderDrawer();
+  renderTools(); renderDrawer(); renderReset();
+}
+$("cat").setAttribute("role", "tabpanel");
+function selectTab(id, focus) {
+  ui.tab = id; saveUi(); renderAll();
+  window.scrollTo({ top: $("cat").offsetTop - document.querySelector("header").offsetHeight - 10 });
+  if (focus) document.querySelector(`.tab[data-tab="${id}"]`).focus();
 }
 
 document.addEventListener("click", e => {
   const tool = e.target.closest(".tool[data-d]");
   if (tool) { openDrawer(tool.dataset.d); return; }
   const tab = e.target.closest(".tab");
-  if (tab) { ui.tab = tab.dataset.tab; saveUi(); query = ""; renderAll(); window.scrollTo({ top: $("cat").offsetTop - 140 }); return; }
+  if (tab) { selectTab(tab.dataset.tab, false); return; }
   const f = e.target.closest("[data-f]");
   if (f) { ui.filter = f.dataset.f; saveUi(); renderCat(); return; }
   const l = e.target.closest("[data-lang]");
@@ -626,7 +733,7 @@ document.addEventListener("click", e => {
     if (v === it.have) delete st[it.k]; else st[it.k] = v;
     store.set(KEY, st);
     const y = window.scrollY;
-    renderTabs(); renderTools(); renderCat();
+    renderTabs(); renderTools(); renderCat(); renderReset();
     window.scrollTo(0, y);
     const again = document.querySelector(`.tg[data-g="${tg.dataset.g}"][data-i="${tg.dataset.i}"]`);
     if (again) again.focus();
@@ -639,16 +746,31 @@ document.addEventListener("input", e => {
   renderCat();
   const q = $("q"); q.focus(); q.setSelectionRange(pos, pos);
 });
-{
-  const rb = $("reset"); let armed = false, tm;
-  rb.onclick = () => {
-    const t = T[ui.lang];
-    if (!armed) { armed = true; rb.textContent = t.resetSure; tm = setTimeout(() => { armed = false; rb.textContent = t.reset; }, 4000); return; }
-    clearTimeout(tm); armed = false; rb.textContent = t.reset;
-    st = {}; store.del(KEY); renderAll();
-  };
+let armed = false, undo = null, tm;
+function renderReset() {
+  const t = T[ui.lang], n = st ? Object.keys(st).length : 0, rb = $("reset");
+  rb.textContent = undo ? t.undo : armed ? t.resetSure : t.reset + (n ? ` (${n})` : "");
+  rb.hidden = !ch;
 }
+$("reset").onclick = () => {
+  clearTimeout(tm);
+  if (undo) { st = undo; undo = null; store.set(KEY, st); renderAll(); return; }
+  if (!armed) { armed = true; tm = setTimeout(() => { armed = false; renderReset(); }, 4000); renderReset(); return; }
+  armed = false; undo = st; st = {}; store.del(KEY); renderAll();
+  tm = setTimeout(() => { undo = null; renderReset(); }, 10000);
+};
 if (G("ui|paper").i) document.body.classList.add("paper");
+{
+  const brand = document.querySelector(".brand");
+  if (G("ui|logo").i) {
+    brand.classList.add("logo");
+    brand.querySelector("h1").innerHTML = `<img src="icons/${esc(G("ui|logo").i)}" alt="Dark Souls III"><span>AutoChecklist</span>`;
+  }
+  if (G("ui|hero").i) {
+    brand.classList.add("hero");
+    brand.style.setProperty("--hero", `url("icons/${esc(G("ui|hero").i)}")`);
+  }
+}
 if (location.protocol.startsWith("http")) {
   const rf = $("refresh");
   rf.hidden = false;
@@ -660,7 +782,8 @@ if (location.protocol.startsWith("http")) {
       location.reload();
     } catch (e) {
       rf.disabled = false;
-      $("who").textContent = T[ui.lang].offline;
+      offline = true; renderWho();
+      if (!ch) $("who").textContent = T[ui.lang].offline;
     }
   };
   setInterval(() => fetch("/ping", { cache: "no-store" }).catch(() => {}), 30000);

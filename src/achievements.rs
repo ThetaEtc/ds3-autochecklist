@@ -149,6 +149,8 @@ pub struct Source {
     pub id: u32,
     pub name: String,
     pub kind: SourceKind,
+    // who takes a tome: "Irina", "Irina/Karla"...
+    pub to: Option<String>,
 }
 
 pub fn load_sources() -> Vec<Source> {
@@ -165,6 +167,7 @@ pub fn load_sources() -> Vec<Source> {
                     "soul" => SourceKind::Soul,
                     _ => SourceKind::Gem,
                 },
+                to: c.get(3).filter(|t| !t.is_empty()).map(|t| t.to_string()),
             })
         })
         .collect()

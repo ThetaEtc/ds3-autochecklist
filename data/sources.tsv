@@ -1,17 +1,17 @@
-# id	name	kind (tome: give to an NPC to unlock spells; soul: trade with Ludleth; gem: infusion)
-0x40000847	Braille Divine Tome of Carim	tome
-0x40000848	Braille Divine Tome of Lothric	tome
-0x4000084F	Great Swamp Pyromancy Tome	tome
-0x40000850	Carthus Pyromancy Tome	tome
-0x40000851	Izalith Pyromancy Tome	tome
-0x40000852	Quelana Pyromancy Tome	tome
-0x40000853	Grave Warden Pyromancy Tome	tome
-0x40000854	Sage's Scroll	tome
-0x40000855	Logan's Scroll	tome
-0x40000856	Crystal Scroll	tome
-0x4000085C	Golden Scroll	tome
-0x40000860	Deep Braille Divine Tome	tome
-0x40000861	Londor Braille Divine Tome	tome
+# id	name	kind (tome: give to an NPC to unlock spells; soul: trade with Ludleth; gem: infusion)	who takes a tome
+0x40000847	Braille Divine Tome of Carim	tome	Irina
+0x40000848	Braille Divine Tome of Lothric	tome	Irina
+0x4000084F	Great Swamp Pyromancy Tome	tome	Cornyx
+0x40000850	Carthus Pyromancy Tome	tome	Cornyx
+0x40000851	Izalith Pyromancy Tome	tome	Cornyx
+0x40000852	Quelana Pyromancy Tome	tome	Karla
+0x40000853	Grave Warden Pyromancy Tome	tome	Karla
+0x40000854	Sage's Scroll	tome	Orbeck
+0x40000855	Logan's Scroll	tome	Orbeck
+0x40000856	Crystal Scroll	tome	Orbeck
+0x4000085C	Golden Scroll	tome	Orbeck
+0x40000860	Deep Braille Divine Tome	tome	Irina/Karla
+0x40000861	Londor Braille Divine Tome	tome	Irina/Karla
 0x400002C8	Soul of Champion Gundyr	soul
 0x400002CA	Soul of the Dancer	soul
 0x400002CB	Soul of a Crystal Sage	soul

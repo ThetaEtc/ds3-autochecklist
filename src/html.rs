@@ -8,6 +8,12 @@ use crate::steam::Achievement;
 
 const TEMPLATE: &str = include_str!("report.html");
 const WIKI_JSON: &str = include_str!("../data/wiki.json");
+const HINTS_RU: &str = include_str!("../data/hints_ru.tsv");
+
+// Russian "where to find it" for items whose data has none (gestures, infusions...).
+fn hint_ru(key: &str) -> Option<&'static str> {
+    HINTS_RU.lines().filter(|l| !l.starts_with('#')).find_map(|l| l.strip_prefix(key)?.strip_prefix('\t'))
+}
 
 const MORTAL_NPCS: &[&str] = &[
     "Yoel", "Yuria", "Orbeck", "Cornyx", "Karla", "Irina", "Eygon", "Greirat", "Patches",
@@ -132,6 +138,10 @@ fn item_json(j: &mut String, r: &Requirement, p: &Progress, sources: &[Source]) 
     json_str(j, &r.name);
     j.push_str(",\"h\":");
     json_str(j, &r.hint);
+    if let Some(h) = hint_ru(&format!("{}|{}", r.kind.id(), r.name)) {
+        j.push_str(",\"hr\":");
+        json_str(j, h);
+    }
     write!(j, ",\"t\":\"{}\",\"have\":{},\"npc\":{}", r.tag.id(), have, depends_on_npc(r)).unwrap();
 
     if let Some(s) = source_for(r, sources) {
@@ -142,6 +152,10 @@ fn item_json(j: &mut String, r: &Requirement, p: &Progress, sources: &[Source]) 
         if !have && count > 0 {
             write!(j, ",\"src\":{{\"kind\":\"{}\",\"name\":", s.kind.id()).unwrap();
             json_str(j, &s.name);
+            if let Some(to) = &s.to {
+                j.push_str(",\"to\":");
+                json_str(j, to);
+            }
             j.push('}');
         }
     }
