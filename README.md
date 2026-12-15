@@ -6,6 +6,8 @@ straight from your save file.
 
 [![Download ds3-autochecklist.exe](https://img.shields.io/badge/Download-ds3--autochecklist.exe-d1ad5c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ThetaEtc/ds3-autochecklist/releases/latest/download/ds3-autochecklist.exe)
 
+![The checklist: rings still missing, with where to find them](docs/screenshot-rings.png)
+
 ## How to start
 
 1. Click the **Download** button above. You get one file, `ds3-autochecklist.exe`.
@@ -25,6 +27,10 @@ While the page is open the program keeps running in the background and serves
 it at `http://127.0.0.1:47213/`, reachable only from your own computer. The
 Refresh button reads the save again, so you can keep the page open while you
 play. About three minutes after you close the tab the program exits by itself.
+
+The page in Russian, with a hint for a gem that is already in the inventory:
+
+![Infusions: which gems you already have and where to find the rest](docs/screenshot-infusions.png)
 
 ## Your marks are kept in the browser
 
@@ -116,5 +122,7 @@ with its checksum, to the release of that tag.
 - Program icon: the "The Dark Soul" achievement picture from Steam, © Bandai Namco
   Entertainment / FromSoftware, with a tick added (`tools/make_icon.ps1`). It is not
   covered by the MIT license.
+- Screenshots in `docs/`: they show art from the game and from Steam, © Bandai Namco
+  Entertainment / FromSoftware, not covered by the MIT license.
 
 Unofficial fan-made tool, not affiliated with FromSoftware or Bandai Namco.
