@@ -237,6 +237,9 @@ details.loc p{margin:4px 0}
 footer{color:var(--faint);font-size:13px;padding:20px 0 50px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--faint)}
 footer .safe{color:var(--muted)}
+footer .by{color:var(--muted)}
+footer .by a{color:var(--gold-2);text-underline-offset:2px}
+footer .by a:hover{color:var(--gold-hi)}
 footer button{background:none;border:1px solid var(--line-2);border-radius:2px;padding:5px 12px;color:var(--muted);cursor:pointer;align-self:flex-start}
 footer button:hover{border-color:var(--gold-dim);color:var(--text)}
 @media (max-width:700px){.tool span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -264,6 +267,7 @@ footer button:hover{border-color:var(--gold-dim);color:var(--text)}
         <a href="https://github.com/alfizari/Dark-Souls-3-Save-Editor-PS4-PC">alfizari</a>,
         <a href="https://github.com/The-Grand-Archives/Dark-Souls-III-CT-TGA">The Grand Archives</a>,
         <a href="https://darksouls.fandom.com/wiki/Dark_Souls_III">Dark Souls Wiki</a> (CC BY-SA 3.0)</div>
+      <div class="by"><span data-t="madeBy"></span> <a href="https://github.com/ThetaEtc" target="_blank" rel="noopener">ThetaEtc</a></div>
       <div data-t="fan"></div>
       <div id="ver"></div>
     </div>
@@ -326,7 +330,7 @@ const T = {
     allDone: "В этой категории всё собрано!", nothing: "Ничего не найдено",
     toHave: "Нажми, чтобы отметить, что это есть", toMiss: "Нажми, чтобы отметить, что этого нет", manual: "отмечено вручную",
     safe: "Только чтение: программа не меняет сохранение и не трогает игру.",
-    credits: "Данные: ", wikiSrc: "Источник: Dark Souls Wiki (CC BY-SA)", fan: "Неофициальная фанатская программа, не связана с FromSoftware и Bandai Namco.",
+    credits: "Данные: ", madeBy: "Автор:", wikiSrc: "Источник: Dark Souls Wiki (CC BY-SA)", fan: "Неофициальная фанатская программа, не связана с FromSoftware и Bandai Namco.",
     reset: "Вернуть отметки из сохранения", resetSure: "Точно? Нажми ещё раз", undo: "Отметки сброшены. Отменить",
     steamTitle: "Достижения Steam", steamGot: d => `Получено в Steam ${d}`, steamNot: "Ещё не получено в Steam",
     steamNote: "Данные из Steam на этом компьютере. Иконки загружаются с сервера Steam.",
@@ -377,7 +381,7 @@ const T = {
     allDone: "Everything in this category is collected!", nothing: "Nothing found",
     toHave: "Click to mark as owned", toMiss: "Click to mark as missing", manual: "marked by hand",
     safe: "Read-only: this tool never changes your save and never touches the game.",
-    credits: "Data: ", wikiSrc: "Source: Dark Souls Wiki (CC BY-SA)", fan: "Unofficial fan-made tool, not affiliated with FromSoftware or Bandai Namco.",
+    credits: "Data: ", madeBy: "Made by", wikiSrc: "Source: Dark Souls Wiki (CC BY-SA)", fan: "Unofficial fan-made tool, not affiliated with FromSoftware or Bandai Namco.",
     reset: "Restore marks from the save", resetSure: "Sure? Click again", undo: "Marks restored. Undo",
     steamTitle: "Steam achievements", steamGot: d => `Unlocked on Steam ${d}`, steamNot: "Not unlocked on Steam yet",
     steamNote: "Read from Steam on this computer. Icons load from Steam's servers.",

@@ -4,6 +4,19 @@ Shows what you still need for the Dark Souls III collection achievements
 (gestures, sorceries, pyromancies, miracles, rings, infusions), read
 straight from your save file.
 
+[![Download ds3-autochecklist.exe](https://img.shields.io/badge/Download-ds3--autochecklist.exe-d1ad5c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ThetaEtc/ds3-autochecklist/releases/latest/download/ds3-autochecklist.exe)
+
+## How to start
+
+1. Click the **Download** button above. You get one file, `ds3-autochecklist.exe`.
+   Nothing to install or unpack.
+2. Double-click it. The checklist opens in your browser.
+3. If Windows shows "Windows protected your PC", click **More info**, then
+   **Run anyway**. The program is not signed, so Windows does not know it yet.
+   Your browser may also ask whether to keep the file: choose **Keep**.
+
+## How it works
+
 Double-click `ds3-autochecklist.exe`. It finds your save in
 `%APPDATA%\DarkSoulsIII` by itself and opens the report in your browser
 (English or Russian). You can also drag a `DS30000.sl2` file onto the exe.
@@ -12,6 +25,22 @@ While the page is open the program keeps running in the background and serves
 it at `http://127.0.0.1:47213/`, reachable only from your own computer. The
 Refresh button reads the save again, so you can keep the page open while you
 play. About three minutes after you close the tab the program exits by itself.
+
+## Your marks are kept in the browser
+
+You can mark an item as found or missing by hand (for example a ring you sold).
+These marks are not written to the save or to any file: your browser keeps them,
+separately for each character. They stay after Refresh, after closing the tab and
+after restarting the computer, but you lose them or do not see them when:
+
+- you open the page in a different browser (each browser keeps its own marks);
+- you clear the browser's history with "cookies and site data", or the browser
+  clears it by itself when it closes;
+- you use a private (incognito) window: the marks are gone when it closes;
+- the report opens as a file instead of `http://127.0.0.1:47213/` (this happens
+  when the port is busy): that page has its own, separate marks.
+
+So keep using the same browser, and do not mark many items in a private window.
 
 ## Safe to use
 
@@ -37,7 +66,38 @@ same folder.
 ## Limits
 
 - Items you sold or threw away are not counted, because the save no longer has them.
+  Mark them by hand on the page.
 - An infusion counts only if you still have a weapon with it.
+
+## If something goes wrong
+
+The program keeps a log in `%LOCALAPPDATA%\ds3-autochecklist\log.txt`. Attach it
+when you report a problem.
+
+Each release also has a `ds3-autochecklist.exe.sha256` file. To check that your
+download is intact, run this in PowerShell in the folder with the exe and compare
+the result with that file:
+
+```powershell
+Get-FileHash ds3-autochecklist.exe -Algorithm SHA256
+```
+
+## Building from source
+
+You need Windows, [Rust](https://rustup.rs) and the Windows SDK (it comes with
+the Visual Studio C++ build tools; its resource compiler puts the icon into the exe).
+
+```
+cargo test
+cargo build --release
+```
+
+The exe is `target\release\ds3-autochecklist.exe`. `cargo run -- --text` prints
+the checklist to the console instead of opening the browser.
+
+To publish a release, set the version in `Cargo.toml`, commit, and push a tag
+such as `v0.2.0`: GitHub Actions tests the code, builds the exe and attaches it,
+with its checksum, to the release of that tag.
 
 ## Credits
 
@@ -50,9 +110,9 @@ same folder.
 - Locations, effects and Russian names: [Dark Souls Wiki on Fandom](https://darksouls.fandom.com/wiki/Dark_Souls_III)
   ([RU](https://darksouls.fandom.com/ru/)), by its contributors, CC BY-SA 3.0.
   `data/wiki.json` is distributed under CC BY-SA 3.0; the rest of the project is MIT.
+  `tools/` holds the one-off scripts that built it.
 - Title font: [Cinzel](https://github.com/NDISCOVER/Cinzel) by The Cinzel Project Authors, SIL Open Font License 1.1 (`data/fonts/OFL.txt`).
 - Heading font: [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by The EB Garamond Project Authors, SIL Open Font License 1.1 (`data/fonts/OFL-EBGaramond.txt`).
-  `tools/` holds the one-off scripts that built it.
 - Program icon: the "The Dark Soul" achievement picture from Steam, © Bandai Namco
   Entertainment / FromSoftware, with a tick added (`tools/make_icon.ps1`). It is not
   covered by the MIT license.

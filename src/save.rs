@@ -156,17 +156,19 @@ fn read_bnd4(file: &[u8]) -> Result<Vec<Entry<'_>>, SaveError> {
     }
     let bad = || SaveError::BadHeader;
     let count = r.u32(0x0C).ok_or_else(bad)? as usize;
-    let header_size = r.u64(0x20).ok_or_else(bad)? as usize;
-    if count > 64 || header_size < 0x18 {
+    let header_size = r.u64(0x20).ok_or_else(bad)?;
+    // the game writes 0x20; the limits only keep the arithmetic below in range
+    if count > 64 || !(0x18..=0x100).contains(&header_size) {
         return Err(bad());
     }
+    let header_size = header_size as usize;
     let mut entries = Vec::with_capacity(count);
     for i in 0..count {
         let h = 0x40 + i * header_size;
-        let size = r.u64(h + 0x08).ok_or_else(bad)? as usize;
+        let size = usize::try_from(r.u64(h + 0x08).ok_or_else(bad)?).map_err(|_| bad())?;
         let data_off = r.u32(h + 0x10).ok_or_else(bad)? as usize;
         let name_off = r.u32(h + 0x14).ok_or_else(bad)? as usize;
-        let data = file.get(data_off..data_off + size).ok_or_else(bad)?;
+        let data = data_off.checked_add(size).and_then(|end| file.get(data_off..end)).ok_or_else(bad)?;
         let name = r.utf16(name_off, 64).ok_or_else(bad)?;
         entries.push(Entry { name, data });
     }
@@ -174,7 +176,7 @@ fn read_bnd4(file: &[u8]) -> Result<Vec<Entry<'_>>, SaveError> {
 }
 
 fn decrypt_entry(e: &Entry) -> Result<Vec<u8>, SaveError> {
-    if e.data.len() < 32 || (e.data.len() - 32) % 16 != 0 {
+    if e.data.len() < 32 || !(e.data.len() - 32).is_multiple_of(16) {
         return Err(SaveError::BadEntry(e.name.clone()));
     }
     if Md5::digest(&e.data[16..]).as_slice() != &e.data[..16] {
@@ -315,12 +317,148 @@ pub fn read_characters(file: &[u8]) -> Result<Loaded, SaveError> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
+
+    use aes::cipher::BlockEncryptMut;
 
     // testdata/ is not in the repository (it holds a real save); these tests skip without it.
     fn sample() -> Option<Vec<u8>> {
         std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/testdata/DS30000.sl2")).ok()
+    }
+
+    const RING: u32 = 0x2000_4E20;
+
+    // One character slot laid out the way `parse_slot` reads it: no item instances,
+    // a name, one ring in the inventory, gestures 0 and 2 unlocked, NG+2.
+    fn synthetic_slot(name: &str) -> Vec<u8> {
+        let mut d = vec![0u8; 0x30000];
+        let put32 = |d: &mut Vec<u8>, at: usize, v: u32| d[at..at + 4].copy_from_slice(&v.to_le_bytes());
+        let inventory_start = 0x70 + 6144 * 8 + 0x13F + 0x1DD;
+        for (i, u) in name.encode_utf16().enumerate() {
+            let at = inventory_start - 0x2A4 + i * 2;
+            d[at..at + 2].copy_from_slice(&u.to_le_bytes());
+        }
+        put32(&mut d, inventory_start, 0xA000_0001);
+        put32(&mut d, inventory_start + 4, RING);
+        put32(&mut d, inventory_start + 8, 1);
+        let counter = inventory_start + 0x8808 + 0x11C;
+        let storage_start = counter + 4 + 0x18C + 4;
+        let gestures_start = storage_start + 0x8800 + 0xC;
+        for i in 0..GESTURE_COUNT {
+            let unlocked = (i == 0 || i == 2) as u32;
+            put32(&mut d, gestures_start + i * 4, (i as u32) << 16 | ((i as u32 + 1) * 2 + unlocked));
+        }
+        let gestures_end = gestures_start + GESTURE_COUNT * 4;
+        d[gestures_end + 4 + 0x92..][..2].copy_from_slice(&2u16.to_le_bytes());
+        d
+    }
+
+    // MD5 of IV + data, IV, AES-128-CBC data: what the game writes.
+    fn encrypt(plain: &[u8]) -> Vec<u8> {
+        let iv = [7u8; 16];
+        let mut data = plain.to_vec();
+        let n = data.len();
+        cbc::Encryptor::<aes::Aes128>::new(&DS3_KEY.into(), &iv.into())
+            .encrypt_padded_mut::<NoPadding>(&mut data, n)
+            .unwrap();
+        let mut rest = iv.to_vec();
+        rest.extend_from_slice(&data);
+        let mut out = Md5::digest(&rest).to_vec();
+        out.extend_from_slice(&rest);
+        out
+    }
+
+    // A BND4 file with the given entries, header layout as `read_bnd4` reads it.
+    fn bnd4_file(entries: &[(&str, Vec<u8>)]) -> Vec<u8> {
+        let header_size = 0x20;
+        let names_at = 0x40 + entries.len() * header_size;
+        let mut names = Vec::new();
+        let mut name_offs = Vec::new();
+        for (name, _) in entries {
+            name_offs.push(names_at + names.len());
+            for u in name.encode_utf16().chain([0]) {
+                names.extend_from_slice(&u.to_le_bytes());
+            }
+        }
+        let mut data_at = names_at + names.len();
+        let mut f = vec![0u8; 0x40];
+        f[..4].copy_from_slice(b"BND4");
+        f[0x0C..0x10].copy_from_slice(&(entries.len() as u32).to_le_bytes());
+        f[0x20..0x28].copy_from_slice(&(header_size as u64).to_le_bytes());
+        for (i, (_, data)) in entries.iter().enumerate() {
+            let mut h = vec![0u8; header_size];
+            h[0x08..0x10].copy_from_slice(&(data.len() as u64).to_le_bytes());
+            h[0x10..0x14].copy_from_slice(&(data_at as u32).to_le_bytes());
+            h[0x14..0x18].copy_from_slice(&(name_offs[i] as u32).to_le_bytes());
+            f.extend_from_slice(&h);
+            data_at += data.len();
+        }
+        f.extend_from_slice(&names);
+        for (_, data) in entries {
+            f.extend_from_slice(data);
+        }
+        f
+    }
+
+    pub(crate) fn synthetic_save() -> Vec<u8> {
+        bnd4_file(&[
+            ("USER_DATA000", encrypt(&synthetic_slot("Ashen One"))),
+            ("USER_DATA001", encrypt(&vec![0u8; 0x30000])),
+        ])
+    }
+
+    #[test]
+    fn reads_synthetic_save() {
+        let l = read_characters(&synthetic_save()).unwrap();
+        assert!(l.problems.is_empty());
+        assert_eq!(l.characters.len(), 1, "slot 2 is empty");
+        let c = &l.characters[0];
+        assert_eq!((c.slot, c.name.as_str(), c.ng_cycle), (0, "Ashen One", 2));
+        assert!(c.all_items().any(|it| it.id == RING && it.quantity == 1));
+        assert!(c.gestures[0] && !c.gestures[1] && c.gestures[2]);
+    }
+
+    // A damaged or truncated file is reported, never a crash. Tests build without
+    // optimizations, so an arithmetic overflow here would panic.
+    #[test]
+    fn damaged_files_never_panic() {
+        let file = synthetic_save();
+        let header_end = 0x40 + 2 * 0x20 + 64;
+        for at in 0..header_end {
+            for v in [0x00, 0xFF] {
+                let mut f = file.clone();
+                f[at] = v;
+                let _ = read_characters(&f);
+            }
+        }
+        for len in (0..file.len()).step_by(997) {
+            let _ = read_characters(&file[..len]);
+        }
+    }
+
+    // Well encrypted, but not character data: that slot is a problem, the others still load.
+    #[test]
+    fn garbage_slot_is_reported() {
+        for fill in [0xFFu8, 0x80, 0x01] {
+            let f = bnd4_file(&[
+                ("USER_DATA000", encrypt(&synthetic_slot("Ashen One"))),
+                ("USER_DATA001", encrypt(&vec![fill; 0x30000])),
+            ]);
+            let l = read_characters(&f).unwrap();
+            assert_eq!(l.characters.len(), 1);
+            assert!(matches!(l.problems[..], [SlotProblem { slot: 1, issue: SlotIssue::Layout }]), "fill {fill:#x}");
+        }
+    }
+
+    #[test]
+    fn huge_sizes_in_header() {
+        let mut f = synthetic_save();
+        f[0x20..0x28].copy_from_slice(&u64::MAX.to_le_bytes());
+        assert!(matches!(read_characters(&f), Err(SaveError::BadHeader)));
+        let mut f = synthetic_save();
+        f[0x40 + 0x08..0x40 + 0x10].copy_from_slice(&u64::MAX.to_le_bytes());
+        assert!(matches!(read_characters(&f), Err(SaveError::BadHeader)));
     }
 
     #[test]

@@ -97,11 +97,14 @@ pub fn find_game_dir(steam: &Path) -> Option<PathBuf> {
         .find(|g| g.join("Data1.bhd").is_file() && g.join("Data0.bdt").is_file())
 }
 
+// AES key and the encrypted byte ranges of an archive entry
+type EntryAes = ([u8; 16], Vec<(u64, u64)>);
+
 struct Entry {
     padded: u64,
     offset: u64,
     size: u64,
-    aes: Option<([u8; 16], Vec<(u64, u64)>)>,
+    aes: Option<EntryAes>,
 }
 
 struct Archives {
@@ -209,7 +212,7 @@ impl Archives {
         if let Some((key, ranges)) = &e.aes {
             let c = aes::Aes128::new(key.into());
             for &(s, t) in ranges {
-                for block in buf.get_mut(s as usize..t as usize)?.chunks_exact_mut(16) {
+                for block in buf.get_mut(s as usize..t as usize)?.as_chunks_mut::<16>().0 {
                     c.decrypt_block(block.into());
                 }
             }
@@ -385,10 +388,8 @@ fn downscale(w: usize, h: usize, src: &[u8], size: usize) -> Vec<u8> {
             }
             let n = ((x1 - x0) * (y1 - y0)) as u64;
             let d = &mut out[(y * size + x) * 4..][..4];
-            if acc[3] > 0 {
-                for c in 0..3 {
-                    d[c] = (acc[c] / acc[3]) as u8;
-                }
+            for c in 0..3 {
+                d[c] = acc[c].checked_div(acc[3]).unwrap_or(0) as u8;
             }
             d[3] = (acc[3] / n) as u8;
         }
@@ -502,7 +503,7 @@ fn gestures(arc: &Archives, icon_dir: &Path) -> (HashMap<usize, GameItem>, bool)
         || sheet.as_ref().is_some_and(|(w, _, rgba)| {
             let (pw, ph) = (440, 590);
             crop(*w, rgba, 0, 0, pw, ph).is_some_and(|mut c| {
-                for px in c.chunks_exact_mut(4) {
+                for px in c.as_chunks_mut::<4>().0 {
                     let lum = (px[0] as f32 * 0.3 + px[1] as f32 * 0.59 + px[2] as f32 * 0.11) * 1.7;
                     let v = (250.0 - lum).clamp(0.0, 255.0);
                     px[0] = v as u8;
@@ -567,7 +568,7 @@ fn title_logo(arc: &Archives, icon_dir: &Path) -> bool {
     let (Some(&left), Some(&last)) = (cols.first(), cols.last()) else { return false };
     let (cw, ch) = (last + 1 - left, bottom - top);
     let Some(mut c) = crop(w, &rgba, left, top, cw, ch) else { return false };
-    for px in c.chunks_exact_mut(4) {
+    for px in c.as_chunks_mut::<4>().0 {
         let a = px[0].max(px[1]).max(px[2]);
         for v in &mut px[..3] {
             *v = if a == 0 { 0 } else { (*v as u32 * 255 / a as u32) as u8 };

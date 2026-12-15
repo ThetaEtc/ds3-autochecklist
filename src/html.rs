@@ -264,13 +264,80 @@ pub fn render(
         }
     }
     j.push_str("]}");
-    // "</" would end the <script> block
-    TEMPLATE
-        .replacen("/*DATA*/null", &j, 1)
-        .replacen("/*WIKI*/null", &WIKI_JSON.replace("</", "<\\/"), 1)
-        .replacen("/*GAME*/null", &game_json(game).replace("</", "<\\/"), 1)
-        .replacen("/*FAVICON*/", &format!("data:image/png;base64,{}", base64(FAVICON)), 1)
-        .replacen("/*FONT*/", &format!("data:font/woff2;base64,{}", base64(FONT)), 1)
-        .replacen("/*SERIF_LATIN*/", &format!("data:font/woff2;base64,{}", base64(SERIF_LATIN)), 1)
-        .replacen("/*SERIF_CYRILLIC*/", &format!("data:font/woff2;base64,{}", base64(SERIF_CYRILLIC)), 1)
+    fill(
+        TEMPLATE,
+        &[
+            ("/*DATA*/null", j),
+            // "</" would end the <script> block
+            ("/*WIKI*/null", WIKI_JSON.replace("</", "<\\/")),
+            ("/*GAME*/null", game_json(game).replace("</", "<\\/")),
+            ("/*FAVICON*/", format!("data:image/png;base64,{}", base64(FAVICON))),
+            ("/*FONT*/", format!("data:font/woff2;base64,{}", base64(FONT))),
+            ("/*SERIF_LATIN*/", format!("data:font/woff2;base64,{}", base64(SERIF_LATIN))),
+            ("/*SERIF_CYRILLIC*/", format!("data:font/woff2;base64,{}", base64(SERIF_CYRILLIC))),
+        ],
+    )
+}
+
+// Puts each value where its placeholder is in the template, in one pass. Placeholders are
+// looked up in the template only, never in values already put in: a character name from
+// the save such as "/*WIKI*/null" stays text.
+fn fill(template: &str, values: &[(&str, String)]) -> String {
+    let mut at: Vec<(usize, &str, &str)> = values
+        .iter()
+        .map(|(ph, v)| {
+            let pos = template.find(ph).unwrap_or_else(|| panic!("{ph} missing in report.html"));
+            (pos, *ph, v.as_str())
+        })
+        .collect();
+    at.sort_by_key(|&(pos, ..)| pos);
+    let mut out = String::with_capacity(template.len() + values.iter().map(|(_, v)| v.len()).sum::<usize>());
+    let mut rest = 0;
+    for (pos, ph, v) in at {
+        out.push_str(&template[rest..pos]);
+        out.push_str(v);
+        rest = pos + ph.len();
+    }
+    out.push_str(&template[rest..]);
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::achievements::{load_requirements, load_sources};
+    use crate::save::GESTURE_COUNT;
+
+    fn page_for(name: &str) -> String {
+        let c = Character {
+            slot: 0,
+            name: name.into(),
+            ng_cycle: 0,
+            inventory: Vec::new(),
+            storage: Vec::new(),
+            gestures: [false; GESTURE_COUNT],
+        };
+        let chars = [c];
+        let acc = Account { label: String::new(), id: String::new(), characters: &chars, achievements: None };
+        render(&[acc], &load_requirements(), &load_sources(), &HashMap::new(), "2026-01-01 00:00", &[])
+    }
+
+    // A character name is free text from the save: it must stay data, even when it
+    // looks like one of the template's placeholders.
+    #[test]
+    fn name_like_a_placeholder_stays_data() {
+        for name in ["/*WIKI*/null", "/*GAME*/null", "/*FONT*/", "/*DATA*/null"] {
+            let page = page_for(name);
+            assert!(page.contains("const WIKI = {"), "{name}: wiki data not in place");
+            assert!(page.contains("const GAME = {"), "{name}: game data not in place");
+            assert!(page.contains("src:url(data:font/woff2;base64,"), "{name}: font not in place");
+            assert!(!page.contains("/*WIKI*/null;") && !page.contains("/*GAME*/null ||"), "{name}");
+        }
+    }
+
+    #[test]
+    fn name_cannot_close_the_script() {
+        let page = page_for("</script><b>x");
+        assert!(!page.contains("</script><b>x"));
+    }
 }

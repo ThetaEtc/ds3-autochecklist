@@ -63,7 +63,7 @@ fn with_log(text: &str) -> String {
 fn install_panic_hook() {
     panic::set_hook(Box::new(|info| {
         let msg = info.to_string();
-        log::write(&format!("PANIC: {msg}"));
+        log::write(&format!("PANIC: {}", msg.replace('\n', " ")));
         eprintln!("{msg}");
         // Request threads answer with an error page instead (see `handle`).
         if std::thread::current().name() == Some("main") {
@@ -176,11 +176,30 @@ fn game_items(
     let mut keyed = keyed;
     keyed.extend(sources.iter().map(|s| (format!("src|{}", s.name), s.id)));
     let ids: Vec<u32> = keyed.iter().map(|(_, id)| *id).collect();
-    let data = match gamefiles::load(&game_dir, &ids, icon_dir) {
-        Ok(d) => d,
-        Err(e) => {
+    // In its own thread: a bug in reading unusual game files must not close the program.
+    // The panic hook logs it there without the "has to close" box.
+    let loaded = std::thread::scope(|s| {
+        std::thread::Builder::new()
+            .name("game files".into())
+            .spawn_scoped(s, || gamefiles::load(&game_dir, &ids, icon_dir))
+            .map(|h| h.join())
+    });
+    let data = match loaded {
+        Ok(Ok(Ok(d))) => d,
+        Ok(Ok(Err(e))) => {
             log::write(&format!("game files: {e}"));
             let notice = Notice::new("game_read", "").detail(|| format!("{}: {e}", game_dir.display()));
+            return (out, Some(notice));
+        }
+        Ok(Err(_)) | Err(_) => {
+            log::write("game files: the reader stopped with an error (see PANIC above)");
+            let notice = Notice::new("game_read", "").detail(|| {
+                format!(
+                    "{}: {}",
+                    game_dir.display(),
+                    tr("unexpected error while reading the game files", "непредвиденная ошибка при чтении файлов игры")
+                )
+            });
             return (out, Some(notice));
         }
     };
@@ -414,13 +433,23 @@ fn handle(mut s: TcpStream, ctx: &Ctx) {
         "/ping" => respond(s, "200 OK", "text/plain", b"ds3-autochecklist"),
         _ => {
             let name = path.strip_prefix("/icons/").unwrap_or("");
-            let jpg = name.ends_with(".jpg");
-            let ok = (jpg || name.ends_with(".png")) && name.bytes().all(|c| c.is_ascii_alphanumeric() || b"_-.".contains(&c));
-            match ok.then(|| fs::read(ctx.out_dir.join("icons").join(name)).ok()).flatten() {
-                Some(img) => respond(s, "200 OK", if jpg { "image/jpeg" } else { "image/png" }, &img),
+            match icon_type(name).and_then(|kind| Some((kind, fs::read(ctx.out_dir.join("icons").join(name)).ok()?))) {
+                Some((kind, img)) => respond(s, "200 OK", kind, &img),
                 None => respond(s, "404 Not Found", "text/plain", b""),
             }
         }
+    }
+}
+
+// Only a plain file name in the icons folder, no path: letters, digits, "_", "-" and
+// one dot before the extension.
+fn icon_type(name: &str) -> Option<&'static str> {
+    let (stem, ext) = name.rsplit_once('.')?;
+    let plain = !stem.is_empty() && stem.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-');
+    match ext {
+        "png" if plain => Some("image/png"),
+        "jpg" if plain => Some("image/jpeg"),
+        _ => None,
     }
 }
 
@@ -609,6 +638,68 @@ mod tests {
         assert!(!host_allowed(&req("evil.example:47213")));
         assert!(!host_allowed(&req("127.0.0.1")));
         assert!(!host_allowed("GET / HTTP/1.1\r\n\r\n"));
+    }
+
+    // The local server end to end on a free port, with a synthetic save: the page, an
+    // icon, and the requests it must refuse.
+    #[test]
+    fn serves_page_and_refuses_the_rest() {
+        let dir = env::temp_dir().join(format!("ds3ac-test-{}", std::process::id()));
+        fs::create_dir_all(dir.join("icons")).unwrap();
+        fs::write(dir.join("icons").join("05007.png"), b"png bytes").unwrap();
+        fs::write(dir.join("log.txt"), b"secret").unwrap();
+        let save = dir.join("DS30000.sl2");
+        fs::write(&save, crate::save::tests::synthetic_save()).unwrap();
+        let ctx = Arc::new(Ctx {
+            save_arg: Some(save),
+            steam_dir: None,
+            out_dir: dir.clone(),
+            reqs: load_requirements(),
+            sources: load_sources(),
+            game: HashMap::new(),
+            game_notice: None,
+        });
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = {
+            let ctx = Arc::clone(&ctx);
+            std::thread::spawn(move || {
+                for s in listener.incoming().take(7) {
+                    handle(s.unwrap(), &ctx);
+                }
+            })
+        };
+        let ask = |head: &str| {
+            let mut s = TcpStream::connect(addr).unwrap();
+            s.write_all(format!("{head}\r\n\r\n").as_bytes()).unwrap();
+            let mut r = Vec::new();
+            s.read_to_end(&mut r).unwrap();
+            String::from_utf8_lossy(&r).into_owned()
+        };
+        let host = format!("Host: 127.0.0.1:{PORT}");
+        let page = ask(&format!("GET / HTTP/1.1\r\n{host}"));
+        assert!(page.starts_with("HTTP/1.1 200"), "{}", &page[..page.len().min(200)]);
+        assert!(page.contains("\"name\":\"Ashen One\""));
+        assert!(ask(&format!("GET /icons/05007.png HTTP/1.1\r\n{host}")).ends_with("png bytes"));
+        assert!(ask(&format!("GET /icons/../log.txt HTTP/1.1\r\n{host}")).starts_with("HTTP/1.1 404"));
+        assert!(ask(&format!("GET /icons/..%5Clog.txt HTTP/1.1\r\n{host}")).starts_with("HTTP/1.1 404"));
+        assert!(ask(&format!("GET /ping HTTP/1.1\r\n{host}")).ends_with("ds3-autochecklist"));
+        assert!(ask("GET / HTTP/1.1\r\nHost: evil.example:47213").starts_with("HTTP/1.1 403"));
+        assert!(ask(&format!("POST / HTTP/1.1\r\n{host}")).starts_with("HTTP/1.1 405"));
+        server.join().unwrap();
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn icon_names() {
+        assert_eq!(icon_type("05007.png"), Some("image/png"));
+        assert_eq!(icon_type("gesture_29.png"), Some("image/png"));
+        assert_eq!(icon_type("paper_light.png"), Some("image/png"));
+        assert_eq!(icon_type("hero.jpg"), Some("image/jpeg"));
+        for bad in ["", ".png", "..png", "../log.txt", "..\\x.png", "a/b.png", "x.png.txt", "a.b.png",
+            "%2e%2e.png", "C:x.png", "log.txt", "report.html"] {
+            assert_eq!(icon_type(bad), None, "{bad}");
+        }
     }
 
     #[test]
