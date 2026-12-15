@@ -71,7 +71,7 @@ fn install_panic_hook() {
                 "{}\n\n{msg}",
                 tr(
                     "The program hit an unexpected error and has to close. Please report it and attach the log file.",
-                    "В программе произошла непредвиденная ошибка, и она будет закрыта. Пожалуйста, сообщи о ней и приложи файл журнала.",
+                    "В программе произошла непредвиденная ошибка, и она будет закрыта. Пожалуйста, сообщите о ней и приложите файл журнала.",
                 )
             )));
         }
@@ -259,8 +259,8 @@ fn no_save_text() -> &'static str {
          and create a character, then run the program again.\n\n\
          You can also drag your DS30000.sl2 file onto ds3-autochecklist.exe.",
         "Сохранение Dark Souls III не найдено.\n\n\
-         Программа ищет его в папке %APPDATA%\\DarkSoulsIII. Запусти игру хотя бы раз \
-         и создай персонажа, затем запусти программу снова.\n\n\
+         Программа ищет его в папке %APPDATA%\\DarkSoulsIII. Запустите игру хотя бы раз \
+         и создайте персонажа, затем запустите программу снова.\n\n\
          Можно также перетащить файл DS30000.sl2 на ds3-autochecklist.exe.",
     )
 }
@@ -492,7 +492,7 @@ fn cannot_open_browser_text(url: &str) -> String {
         "{}\n\n{url}",
         tr(
             "The browser could not be opened automatically. Open this address in your browser:",
-            "Не удалось автоматически открыть браузер. Открой этот адрес в браузере:",
+            "Не удалось автоматически открыть браузер. Откройте этот адрес в браузере:",
         )
     )
 }

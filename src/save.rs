@@ -56,7 +56,7 @@ impl std::fmt::Display for SaveError {
                 tr("checksum mismatch in", "не совпадает контрольная сумма в"),
                 tr(
                     "the game may be writing the save right now, try again in a few seconds",
-                    "возможно, игра сейчас записывает сохранение, попробуй ещё раз через несколько секунд",
+                    "возможно, игра сейчас записывает сохранение, попробуйте ещё раз через несколько секунд",
                 ),
             ),
         }

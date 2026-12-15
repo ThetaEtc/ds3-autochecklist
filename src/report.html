@@ -12,6 +12,7 @@
   --focus:#f0d08a;
   --gold-2:#c6a45a;--gold-hi:#f3e2b2;--text-2:#c2b7a6;--line-3:#2a241c;
   --r:3px;
+  --btn-bg:rgba(8,7,6,.35);--btn-line:#3a332b;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
   --quill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 1C7 1.4 4 4.2 2.6 8.6L1.5 11l2.2-1.2C8 8.2 10.6 5 11 1zM2.6 8.6 6.4 4.8' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");
   --serif:"EB Garamond","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
@@ -47,8 +48,8 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .brand.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--hero) center 18%/cover;opacity:.4;
   -webkit-mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
-.refresh{background:rgba(240,225,195,.045);border:1px solid transparent;border-radius:2px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:13px}
-.refresh:hover{background:rgba(240,225,195,.09);color:var(--gold-hi)}
+.refresh{background:var(--btn-bg);border:1px solid var(--btn-line);border-radius:2px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:13px}
+.refresh:hover{border-color:var(--gold-dim);color:var(--gold-hi)}
 .refresh:disabled{opacity:.5;cursor:default}
 .who{color:var(--muted);font-size:14px}
 .who.off{color:var(--now)}
@@ -79,22 +80,19 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .cathead .st.ok{color:var(--have)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin-top:14px}
 .agrid .aico{width:56px;height:56px;cursor:help}
-.sbar{height:6px;background:var(--line);overflow:hidden}
+.sbar{height:8px;background:var(--line);overflow:hidden}
 .sbar i{display:block;height:100%;background:var(--have)}
 .dnote{color:var(--faint);font-size:12.5px;margin:12px 0 0}
 .tab small{font-size:12.5px;font-variant-numeric:tabular-nums}
-.mini{height:3px;background:var(--line);border-radius:1px;margin-top:4px;overflow:hidden;width:100%;display:block}
+.mini{height:5px;background:var(--line);border-radius:0;margin-top:4px;overflow:hidden;width:100%;display:block}
 .mini i{display:block;height:100%;background:var(--have);transition:width .3s}
 
 /* header buttons */
 .tools{display:flex;gap:8px;flex-wrap:wrap}
-.tool{display:inline-flex;align-items:center;gap:8px;background:rgba(240,225,195,.045);border:1px solid transparent;color:#d9c49a;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:2px;min-height:34px}
-.tool:hover{background:rgba(240,225,195,.09);color:var(--gold-hi)}
+.tool{display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);border:1px solid var(--btn-line);color:#d9c49a;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:2px;min-height:34px}
+.tool:hover{border-color:var(--gold-dim);color:var(--gold-hi)}
 .tool b{color:var(--gold-hi);font-weight:600;font-variant-numeric:tabular-nums}
 .tool svg{width:16px;height:16px;flex:0 0 16px}
-.tool.warn{color:var(--now);background:rgba(227,140,66,.08)}
-.tool.warn:hover{background:rgba(227,140,66,.14);color:#f4bf86}
-.tool.warn b{color:#f4bf86}
 
 /* side panel */
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
@@ -147,7 +145,7 @@ h1{font:600 48px/1.1 Cinzel,var(--serif);color:var(--gold);margin:0;letter-spaci
 .big .num{font-size:15px;color:var(--muted);text-align:right;margin-bottom:6px;font-variant-numeric:tabular-nums}
 .big .num b{color:var(--text);font-size:22px}
 .big .num .left{color:var(--text)}
-.big .bar{height:8px;background:var(--line);border-radius:1px;overflow:hidden}
+.big .bar{height:10px;background:var(--line);border-radius:0;overflow:hidden}
 .big .bar i{display:block;height:100%;background:var(--have);transition:width .3s}
 .about{color:var(--muted);margin:8px 0 16px;max-width:85ch;font-size:15px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
@@ -304,52 +302,52 @@ const T = {
   ru: {
     who: (c, d) => `${c.name}, ${c.ng ? "NG+" + (c.ng > 1 ? c.ng : "") : "первое прохождение"}. Обновлено ${d}`,
     ago: m => m < 1 ? "только что" : m < 60 ? `${m} мин назад` : m < 1440 ? `${Math.floor(m / 60)} ч назад` : null,
-    refresh: "Обновить", offline: "Программа уже закрыта. Запусти ds3-autochecklist.exe снова.",
+    refresh: "Обновить", offline: "Программа уже закрыта. Запустите ds3-autochecklist.exe снова.",
     cat: { rings: "Кольца", sorceries: "Колдовство", miracles: "Чудеса", pyromancies: "Пиромантии", infusion: "Закалка", gestures: "Жесты" },
-    of: "из", left: "осталось", achWord: "Достижение",
+    of: "из", left: "осталось", achOf: n => `Достижение «${n}»`,
     about: {
-      rings: "Нужно 107 колец: обычные версии, версии +1 (NG+) и +2 (NG++), плюс Life Ring+3. Кольца из DLC не нужны. Проданные и выброшенные кольца в сохранении не видны: если такое было, отметь их вручную.",
-      spells: "Все заклинания основной игры, без DLC. Заклинание засчитывается, когда оно у тебя в инвентаре.",
-      infusion: "Нужно хотя бы раз сделать у Андрея каждую из 15 закалок. Отметки поставлены по оружию, которое сейчас лежит в инвентаре и сундуке. Если закаливали оружие, которое потом продали или закалили заново, отметь закалку вручную.",
+      rings: "Нужно 107 колец вместе с версиями +1, +2 и Кольцом жизни +3. Кольца из DLC не нужны. Проданные и выброшенные кольца отметьте вручную.",
+      spells: "Нужны все заклинания основной игры без DLC. Засчитываются те, что есть в инвентаре.",
+      infusion: "Сделайте у кузнеца Андрэ каждую из 15 закалок хотя бы раз. Программа видит только оружие в инвентаре и сундуке. Закалки на проданном или перезакалённом оружии отметьте вручную.",
       gestures: "Жесты прочитаны из сохранения.",
     },
     yes: "Есть", no: "Нет", close: "Закрыть", details: "Подробнее",
     toolNow: "Можно получить", toolSteam: "Достижения", toolNotes: "Не всё удалось прочитать",
     nowTitle: "Можно получить прямо сейчас",
-    nowGive: "Отдай NPC", nowTrade: "Обменяй у Лудлета", nowInfuse: "Закалка у Андрея", nowGems: "Самоцветы уже есть",
+    nowGive: "Отдайте NPC", nowTrade: "Обменяйте у Лудлета", nowInfuse: "Закалка у кузнеца Андрэ", nowGems: "Самоцветы уже есть",
     nowNone: "Всё, что можно было получить из вещей в инвентаре, уже получено.",
-    hintTome: (s, to) => `${s} уже у тебя: отдай ${to}, и заклинание появится в продаже`,
+    hintTome: (s, to) => `${s} уже у вас: отдайте ${to}, и заклинание появится в продаже`,
     npc: { Irina: "Ирине из Карима", Cornyx: "Корниксу", Karla: "Карле", Orbeck: "Орбеку", "Irina/Karla": "Ирине или Карле", "": "нужному NPC" },
-    hintSoul: s => `${s} уже у тебя: обменяй у Лудлета`,
-    hintGem: s => `${s} уже у тебя: сходи к Андрею`,
+    hintSoul: s => `${s} уже у вас: обменяйте у Лудлета`,
+    hintGem: s => `${s} уже у вас: сходите к кузнецу Андрэ`,
     gems: n => `Самоцветов в инвентаре: ${n}`,
     npcTip: "Выдаёт NPC: можно упустить, если он погибнет или уйдёт",
     base: "Обычное", where: "Где найти", whereIs: "Где находится", collected: "собрано",
     fMissing: "Не хватает", fAll: "Всё", fHave: "Собрано", search: "Поиск по названию или месту…", filter: "Что показывать", chars: "Персонаж",
     elsewhere: n => `Здесь ничего, но совпадений в других отметках: ${n}`, showAll: "Показать всё",
     allDone: "В этой категории всё собрано!", nothing: "Ничего не найдено",
-    toHave: "Нажми, чтобы отметить, что это есть", toMiss: "Нажми, чтобы отметить, что этого нет", manual: "отмечено вручную",
+    toHave: "Нажмите, чтобы отметить, что это есть", toMiss: "Нажмите, чтобы отметить, что этого нет", manual: "отмечено вручную",
     safe: "Только чтение: программа не меняет сохранение и не трогает игру.",
     credits: "Данные: ", madeBy: "Автор:", wikiSrc: "Источник: Dark Souls Wiki (CC BY-SA)", fan: "Неофициальная фанатская программа, не связана с FromSoftware и Bandai Namco.",
-    reset: "Вернуть отметки из сохранения", resetSure: "Точно? Нажми ещё раз", undo: "Отметки сброшены. Отменить",
-    steamTitle: "Достижения Steam", steamGot: d => `Получено в Steam ${d}`, steamNot: "Ещё не получено в Steam",
+    reset: "Сбросить ручные отметки", resetSure: "Точно? Нажмите ещё раз", undo: "Отметки сброшены. Отменить",
+    steamTitle: "Достижения Steam", steamGot: d => `Достижение получено ${d}`, steamNot: "Достижение ещё не получено",
     steamNote: "Данные из Steam на этом компьютере. Иконки загружаются с сервера Steam.",
     gotOn: d => `получено ${d}`, notGot: "не получено",
-    noChars: "В сохранении нет персонажей. Создай персонажа в игре, дождись сохранения и нажми «Обновить».",
+    noChars: "В сохранении нет персонажей. Создайте персонажа в игре, дождитесь сохранения и нажмите «Обновить».",
     logAt: p => `Журнал: ${p}`,
     // t: title, a: what to do; x is the notice argument (a slot number, "12/322", an account)
     notice: {
-      file: { t: () => "Это сохранённая копия отчёта", a: () => "Обновление здесь недоступно: порт 47213 занят, возможно, программа уже запущена. Закрой лишнюю копию и запусти программу снова." },
+      file: { t: () => "Это сохранённая копия отчёта", a: () => "Обновление здесь недоступно: порт 47213 занят, возможно, программа уже запущена. Закройте лишнюю копию и запустите программу снова." },
       no_steam: { t: () => "Steam не найден", a: () => "Достижения Steam и иконки предметов из игры не показаны. Остальное работает." },
       no_game: { t: () => "Игра не найдена", a: () => "Dark Souls III нет в библиотеках Steam, поэтому вместо иконок заглушки, а названия взяты из встроенного списка." },
-      game_read: { t: () => "Файлы игры не читаются", a: () => "Вместо иконок заглушки. Проверь целостность файлов игры в Steam: моды (UXM, Mod Engine) тоже могут мешать." },
+      game_read: { t: () => "Файлы игры не читаются", a: () => "Вместо иконок заглушки. Проверьте целостность файлов игры в Steam: моды (UXM, Mod Engine) тоже могут мешать." },
       game_partial: { t: () => "Часть иконок не найдена", a: x => `${x.replace("/", " из ")} предметов показаны с заглушками.` },
       ach_account: { t: () => "Аккаунт Steam не определён", a: () => "Сохранение лежит не в своей обычной папке, поэтому достижения Steam не показаны." },
-      ach_schema: { t: x => `Нет списка достижений${x ? ` (${x})` : ""}`, a: () => "Steam ещё не загрузил список достижений Dark Souls III. Запусти игру через Steam хотя бы раз и нажми «Обновить»." },
-      ach_progress: { t: x => `Нет прогресса достижений${x ? ` (${x})` : ""}`, a: () => "Steam ещё не сохранил его на этом компьютере, поэтому все достижения показаны как не полученные. Запусти игру через Steam и нажми «Обновить»." },
-      slot_busy: { t: x => `Слот ${x} не прочитан`, a: () => "Похоже, игра как раз записывала сохранение. Подожди пару секунд и нажми «Обновить»." },
-      slot_err: { t: x => `Слот ${x} не прочитан`, a: () => "Данные персонажа выглядят необычно. Если это повторяется, приложи журнал к сообщению об ошибке." },
-      save_err: { t: () => "Сохранение не прочитано", a: () => "Одно из сохранений не удалось прочитать, остальные показаны. Нажми «Обновить», чтобы попробовать ещё раз." },
+      ach_schema: { t: x => `Нет списка достижений${x ? ` (${x})` : ""}`, a: () => "Steam ещё не загрузил список достижений Dark Souls III. Запустите игру через Steam хотя бы раз и нажмите «Обновить»." },
+      ach_progress: { t: x => `Нет прогресса достижений${x ? ` (${x})` : ""}`, a: () => "Steam ещё не сохранил его на этом компьютере, поэтому все достижения показаны как не полученные. Запустите игру через Steam и нажмите «Обновить»." },
+      slot_busy: { t: x => `Слот ${x} не прочитан`, a: () => "Похоже, игра как раз записывала сохранение. Подождите пару секунд и нажмите «Обновить»." },
+      slot_err: { t: x => `Слот ${x} не прочитан`, a: () => "Данные персонажа выглядят необычно. Если это повторяется, приложите журнал к сообщению об ошибке." },
+      save_err: { t: () => "Сохранение не прочитано", a: () => "Одно из сохранений не удалось прочитать, остальные показаны. Нажмите «Обновить», чтобы попробовать ещё раз." },
     },
   },
   en: {
@@ -357,11 +355,11 @@ const T = {
     ago: m => m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : null,
     refresh: "Refresh", offline: "The program has already closed. Run ds3-autochecklist.exe again.",
     cat: { rings: "Rings", sorceries: "Sorceries", miracles: "Miracles", pyromancies: "Pyromancies", infusion: "Infusions", gestures: "Gestures" },
-    of: "of", left: "left", achWord: "Achievement",
+    of: "of", left: "left", achOf: n => `Achievement “${n}”`,
     about: {
-      rings: "You need 107 rings: the base versions, +1 (NG+) and +2 (NG++), plus Life Ring+3. DLC rings are not required. Rings you sold or dropped are not in the save: if that happened, mark them yourself.",
-      spells: "All base-game spells, no DLC. A spell counts once it is in your inventory.",
-      infusion: "Perform each of the 15 infusions with Andre at least once. Marks come from the weapons in your inventory and storage box. If you infused a weapon you later sold or re-infused, mark it yourself.",
+      rings: "You need 107 rings, including the +1 and +2 versions and Life Ring+3. DLC rings are not needed. Mark rings you sold or dropped yourself.",
+      spells: "You need every base-game spell without DLC. A spell counts once it is in your inventory.",
+      infusion: "Do each of the 15 infusions with Andre at least once. The program only sees weapons in your inventory and storage box. Mark infusions on weapons you sold or re-infused yourself.",
       gestures: "Gestures are read from the save.",
     },
     yes: "Have", no: "Missing", close: "Close", details: "Details",
@@ -382,8 +380,8 @@ const T = {
     toHave: "Click to mark as owned", toMiss: "Click to mark as missing", manual: "marked by hand",
     safe: "Read-only: this tool never changes your save and never touches the game.",
     credits: "Data: ", madeBy: "Made by", wikiSrc: "Source: Dark Souls Wiki (CC BY-SA)", fan: "Unofficial fan-made tool, not affiliated with FromSoftware or Bandai Namco.",
-    reset: "Restore marks from the save", resetSure: "Sure? Click again", undo: "Marks restored. Undo",
-    steamTitle: "Steam achievements", steamGot: d => `Unlocked on Steam ${d}`, steamNot: "Not unlocked on Steam yet",
+    reset: "Clear manual marks", resetSure: "Sure? Click again", undo: "Marks cleared. Undo",
+    steamTitle: "Steam achievements", steamGot: d => `Achievement unlocked ${d}`, steamNot: "Achievement not unlocked yet",
     steamNote: "Read from Steam on this computer. Icons load from Steam's servers.",
     gotOn: d => `unlocked ${d}`, notGot: "locked",
     noChars: "No characters in this save. Create a character in the game, wait for it to save and click Refresh.",
@@ -483,7 +481,7 @@ function renderStatic() {
 
 const svg = body => `<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 const GLYPH = {
-  warn: svg('<path d="M12 3l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1.1" fill="currentColor"/>'),
+  warn: svg('<path d="M12 3l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.5" fill="currentColor"/>'),
   info: svg('<path d="M12 3l6 9-6 9-6-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 9l2 3-2 3-2-3z" fill="currentColor"/>'),
   now: svg('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/>'),
   steam: svg('<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.6"/>'),
@@ -700,7 +698,7 @@ function renderCat() {
     : ui.filter === "missing" && !q ? `<div class="empty done">${achIcon(ach, c.id)}${t.allDone}</div>` : `<div class="empty">${t.nothing}</div>`;
   const about = ["sorceries", "miracles", "pyromancies"].includes(c.id) ? t.about.spells : t.about[c.id];
   $("cat").innerHTML = `
-  <div class="cathead"><div class="lead">${achIcon(achOf(c.id), c.id, true)}<div><div class="ach">${t.achWord} · ${esc(ach && ui.lang === "ru" ? ach.ru : c.ach)}</div><h2>${t.cat[c.id]}</h2>${ach ? `<div class="st ${ach.got != null ? "ok" : ""}">${ach.got != null ? t.steamGot(fmtDate(ach.got)) : t.steamNot}</div>` : ""}</div></div>
+  <div class="cathead"><div class="lead">${achIcon(achOf(c.id), c.id, true)}<div><div class="ach">${esc(t.achOf(ach && ui.lang === "ru" ? ach.ru : c.ach))}</div><h2>${t.cat[c.id]}</h2>${ach ? `<div class="st ${ach.got != null ? "ok" : ""}">${ach.got != null ? t.steamGot(fmtDate(ach.got)) : t.steamNot}</div>` : ""}</div></div>
     <div class="big"><div class="num"><b>${n}</b> ${t.of} ${tot}, <span class="left">${t.left} ${tot - n}</span></div><div class="bar"><i style="width:${n / tot * 100}%"></i></div></div></div>
   <p class="about">${about}</p>
   <div class="toolbar"><div class="seg" role="group" aria-label="${t.filter}">
